@@ -3,10 +3,10 @@ CREATE TABLE IF NOT EXISTS modelos (
     id INT AUTO_INCREMENT PRIMARY KEY,
     fabricante VARCHAR(50) NOT NULL,
     modelo VARCHAR(50) NOT NULL,
-    tipo VARCHAR(1) NOT NULL
-)
+    indice INT NOT NULL
+);
 
-INSERT INTO fabricante (fabricante, modelo, tipo)
+INSERT INTO modelos (fabricante, modelo, indice)
 VALUES
 ('Toyota', 'Corolla', 1),
 ('Honda', 'Civic', 2),
