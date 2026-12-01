@@ -13,4 +13,4 @@ INSERT INTO pecas_utilizadas (nome, valor, quantidade, especificacao) VALUES
 ('Pistao', 329.99, 5, 'novo'),
 ('Retificação', 2345.00, 1, 'retificação completa'),
 ('Radiador de água', 350.00, 3, 'usado'),
-('Bomba de combustível', 100.50, 2, 'nova seminova');
+('Bomba de combustível', 100.50, 2, 'nova e seminova');
