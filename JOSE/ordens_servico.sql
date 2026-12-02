@@ -10,3 +10,15 @@ data_abertura DATETIME,
 data_fechamento DATETIME DEFAULT NULL
 );
 
+
+INSERT INTO ordens_servico (veiculo_id, status_id, funcionario_id, data_abertura, data_fechamento)
+VALUES
+(2, 1, 15, '2026-12-01 23:50:56.000000', '2027-01-30  23:50:56.000000');
+(2, 2, 11, '2026-12-02 00:07:09.000000', '2027-01-31 21:07:09');
+(5, 1, 11, '2027-02-01 21:28:29', '2027-02-28 21:28:29');
+(7, 3, 20, '2026-11-01 21:33:35', '2026-11-17 21:33:35');
+(2, 3, 19, '2026-10-23 21:46:45', '2026-11-10 21:46:45');
+
+
+
+
