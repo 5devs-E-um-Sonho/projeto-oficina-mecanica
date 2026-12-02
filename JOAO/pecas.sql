@@ -7,8 +7,10 @@ CREATE TABLE IF NOT EXISTS pecas (
 
 INSERT INTO pecas (nome, descricao, preco_custo)
 VALUES
-('Filtro de oleo', 'Filtro para motor', 35.00),
-('Pastilha de freio', 'Pastilha dianteira', 120.00),
-('Filtro de ar', 'Filtro de ar do motor', 45.00),
-('Oleo 5W30', 'Oleo lubrificante', 40.00),
-('Vela de ignicao', 'Vela para motor', 30.00);
+('Pneus', 299.90, 20, 'novo'),
+('Virabrequim', 420.70, 7, 'novo'),
+('Correia Dentada', 80.00, 12, 'novo'),
+('Pistao', 329.99, 5, 'novo'),
+('Retificação', 2345.00, 1, 'retificação completa'),
+('Radiador de água', 350.00, 3, 'usado'),
+('Bomba de combustível', 100.50, 2, 'nova e seminova');
