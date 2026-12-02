@@ -9,16 +9,6 @@ CREATE TABLE IF NOT EXISTS servicos (
     valor DECIMAL(10,2) NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS servicos (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    nome_servico VARCHAR(100) NOT NULL UNIQUE,
-    descricao TEXT,
-    hora_inicio TIME NOT NULL,
-    tempo_estimado TIME NOT NULL,
-    entrega TIME GENERATED ALWAYS AS (ADDTIME(hora_inicio, tempo_estimado)) STORED,
-    valor DECIMAL(10,2) NOT NULL
-);
-
 INSERT INTO servicos (nome_servico, descricao, hora_inicio, tempo_estimado, valor)
 VALUES 
 ('clinico geral', '• Diagnóstico inicial. Identifica barulhos, vazamentos, luzes acesas no painel e falhas de funcionamento.
