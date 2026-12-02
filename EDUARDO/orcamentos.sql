@@ -17,6 +17,6 @@ INSERT INTO orcamentos (id_nome_cliente, id_veiculos, id_pecas_utilizadas, a_pag
 (4, 7, 4, 329.99),
 (6, 2, 6, 350.00),
 (2, 5, 7, 100.50),
-(1, 3, 6, 350.00),
+(1, 2, 6, 350.00),
 (3, 4, 3, 80.00),
-(1, 1, 1, 299.90);
+(1, 2, 1, 299.90);
