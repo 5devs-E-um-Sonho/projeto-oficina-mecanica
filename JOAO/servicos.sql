@@ -1,12 +1,3 @@
-CREATE TABLE IF NOT EXISTS servicos (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    nome_servico VARCHAR(100) NOT NULL UNIQUE,
-    descricao TEXT,
-    hora_inicio TIME NOT NULL,
-    tempo_estimado TIME NOT NULL,
-    entrega TIME GENERATED ALWAYS AS (ADDTIME(hora_inicio, tempo_estimado)) STORED,
-    valor DECIMAL(10,2) NOT NULL
-);
 
 CREATE TABLE IF NOT EXISTS servicos (
     id INT AUTO_INCREMENT PRIMARY KEY,
