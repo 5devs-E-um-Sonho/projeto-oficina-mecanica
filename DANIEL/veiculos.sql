@@ -1,8 +1,8 @@
---DANIEL--
+--DANIEL
 CREATE TABLE IF NOT EXISTS veiculos (
     id INT AUTO_INCREMENT PRIMARY KEY,
     cliente_id INT NOT NULL,
-    modelo_carro_cliente INT NOT NULL,
+    modelo_carro_cliente VARCHAR(100) NOT NULL,
     FOREIGN KEY (cliente_id) REFERENCES clientes(id),
     FOREIGN KEY (modelo_carro_cliente) REFERENCES modelos(modelo),
     placa VARCHAR(8) UNIQUE NOT NULL,
@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS veiculos (
     cor VARCHAR(30) 
 )
 
-INSERT INTO veiculos (cliente_id, modelo_carro, placa, ano, cor)
+INSERT INTO veiculos (cliente_id, modelo_carro_cliente, placa, ano, cor)
 VALUES
     (1, 'Corolla', 'ABC1A23', 2022, 'Prata'),
     (2, 'Civic', 'DEF2B34', 2023, 'Preto'),
