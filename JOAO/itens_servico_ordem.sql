@@ -1,5 +1,5 @@
 CREATE TABLE IF NOT EXISTS itens_servico_ordem (
-    id_item_servico INT AUTO_INCREMENT PRIMARY KEY,
+    id INT AUTO_INCREMENT PRIMARY KEY,
     id_ordem INT NOT NULL,
     id_servico INT NOT NULL,
     id_funcionario INT NOT NULL,
