@@ -1,5 +1,5 @@
 CREATE TABLE IF NOT EXISTS historico_status (
-    id_historico INT AUTO_INCREMENT PRIMARY KEY,
+    id INT AUTO_INCREMENT PRIMARY KEY,
     id_ordem INT NOT NULL,
     id_status INT NOT NULL,
     data_hora DATETIME,

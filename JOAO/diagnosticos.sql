@@ -1,5 +1,5 @@
 CREATE TABLE IF NOT EXISTS diagnosticos (
-    id_diagnostico INT AUTO_INCREMENT PRIMARY KEY,
+    id INT AUTO_INCREMENT PRIMARY KEY,
     id_ordem INT NOT NULL,
     descricao TEXT,
     data_diagnostico DATE,
