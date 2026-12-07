@@ -1,7 +1,7 @@
 CREATE TABLE IF NOT EXISTS pecas (
-    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_peca INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100),
-    preco_custo DECIMAL(10,2)
+    preco_custo DECIMAL(10,2),
     quantidade INT,
     descricao TEXT
 );
