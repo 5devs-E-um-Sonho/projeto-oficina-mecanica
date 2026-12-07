@@ -1,6 +1,6 @@
 CREATE TABLE pagamentos (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    id_nome INT,
+    id_nome_cliente INT,
     id_valor INT,
     FOREIGN KEY (id_nome) REFERENCES pecas_utilizadas(id),
     FOREIGN KEY (id_valor) REFERENCES pecas_utilizadas(id),

@@ -1,6 +1,6 @@
 CREATE TABLE pecas_utilizadas(
     id INT PRIMARY KEY, 
-    nome VARCHAR(120)NOT NULL,
+    nome_pecas VARCHAR(120)NOT NULL,
     valor DECIMAL (10,2) NOT NULL,
     quantidade INT NOT NULL,
     especificacao TEXT NOT NULL
