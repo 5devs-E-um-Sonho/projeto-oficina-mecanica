@@ -3,7 +3,9 @@ CREATE TABLE pecas_utilizadas(
     nome VARCHAR(120)NOT NULL,
     valor DECIMAL (10,2) NOT NULL,
     quantidade INT NOT NULL,
-    especificacao TEXT NOT NULL
+    especificacao TEXT NOT NULL,
+    id_garantias INT NOT NULL,
+    FOREIGN KEY (id_garantias) REFERENCES garantias(id)
 );
 
 INSERT INTO pecas_utilizadas (nome, valor, quantidade, especificacao) VALUES
