@@ -7,7 +7,7 @@ CREATE TABLE IF NOT EXISTS itens_compra (
     quantidade INT NOT NULL,
     valor_unitario DECIMAL(10,2) NOT NULL,
     FOREIGN KEY (id_compra) REFERENCES compras_pecas(id_compra),
-    FOREIGN KEY (id_peca) REFERENCES pecas(id_peca)
+    FOREIGN KEY (id_peca) REFERENCES pecas(id)
 );
 
 INSERT INTO itens_compra (id_compra, id_peca, quantidade, valor_unitario) VALUES
