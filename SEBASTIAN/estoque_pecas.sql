@@ -5,7 +5,7 @@ CREATE TABLE IF NOT EXISTS estoque_pecas (
     id_peca INT NOT NULL UNIQUE,
     quantidade_atual INT NOT NULL DEFAULT 0,
     estoque_minimo INT NOT NULL DEFAULT 0,
-    FOREIGN KEY (id_peca) REFERENCES pecas(id_peca)
+    FOREIGN KEY (id_peca) REFERENCES pecas(id)
 );
 
 INSERT INTO estoque_pecas (id_peca, quantidade_atual, estoque_minimo) VALUES
