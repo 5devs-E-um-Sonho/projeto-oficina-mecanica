@@ -17,4 +17,3 @@ VALUES
 • Encaminhamento. Quando o defeito exige equipamentos específicos ou conhecimento profundo em uma área — como câmbio automático, injeção eletrônica complexa, ar-condicionado ou funilaria —, ele encaminha o carro para um mecânico especialista.', 
 CURTIME(), '00:15:00', 25.00),
 
-
