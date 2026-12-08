@@ -2,10 +2,11 @@
 CREATE TABLE IF NOT EXISTS contatos_cliente (
     id INT AUTO_INCREMENT PRIMARY KEY,
     contato_cliente VARCHAR(100) UNIQUE NOT NULL,
+    cliente_id INT NOT NULL,
     FOREIGN KEY (cliente_id) REFERENCES clientes(id)
 );
 
-INSERT INTO clientes (contato_cliente, cliente_id)
+INSERT INTO contatos_cliente (contato_cliente, cliente_id)
 VALUES ('raquel@gmail.com', 1),
     ('sofia@gmail.com', 2),
     ('pedro@gmail.com', 3),
