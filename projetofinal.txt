@@ -14,8 +14,7 @@ estado VARCHAR(50) NOT NULL
 CREATE TABLE IF NOT EXISTS modelos (
     id INT AUTO_INCREMENT PRIMARY KEY,
     fabricante VARCHAR(50) NOT NULL,
-    modelo VARCHAR(50) NOT NULL,
-    tipo VARCHAR(1) NOT NULL
+    modelo  VARCHAR(50) NOT NULL UNIQUE
 );
 
 CREATE TABLE pecas_utilizadas(
@@ -46,9 +45,7 @@ CREATE TABLE IF NOT EXISTS fornecedores (
 
 CREATE TABLE IF NOT EXISTS clientes (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    nome_cliente VARCHAR(50) NOT NULL,
-    contato_cliente VARCHAR(100) UNIQUE NOT NULL,
-    FOREIGN KEY (contato_cliente) REFERENCES contatos_clientes(id)
+    nome_cliente VARCHAR(50) NOT NULL
 );
 ------------------------------------------------------------
 
@@ -62,18 +59,19 @@ FOREIGN KEY (especialidade_id) REFERENCES especialidades(id)
 CREATE TABLE IF NOT EXISTS contatos_cliente (
     id INT AUTO_INCREMENT PRIMARY KEY,
     contato_cliente VARCHAR(100) UNIQUE NOT NULL,
+    cliente_id INT NOT NULL,
     FOREIGN KEY (cliente_id) REFERENCES clientes(id)
 );
 
 CREATE TABLE IF NOT EXISTS veiculos (
     id INT AUTO_INCREMENT PRIMARY KEY,
     cliente_id INT NOT NULL,
-    modelo_carro_cliente INT NOT NULL,
-    FOREIGN KEY (cliente_id) REFERENCES clientes(id),
-    FOREIGN KEY (modelo_carro_cliente) REFERENCES modelos(modelo),
-    placa VARCHAR(8) UNIQUE NOT NULL,
+    modelo_carro_cliente VARCHAR(100) NOT NULL,
     ano YEAR NOT NULL,
-    cor VARCHAR(30) 
+    cor VARCHAR(30),
+    placa VARCHAR(8) UNIQUE NOT NULL,
+    FOREIGN KEY (cliente_id) REFERENCES clientes(id),
+    FOREIGN KEY (modelo_carro_cliente) REFERENCES modelos(modelo)
 );
 
 CREATE TABLE pagamentos (
@@ -155,12 +153,198 @@ CREATE TABLE IF NOT EXISTS itens_servico_ordem (
 );
 
 ------------------------------------------------------------------
+------------------------------------------------------------------
+------------------------------------------------------------------
+------------------------------------------------------------------
 
 INSERIR DADOS: 
 
+INSERT INTO clientes (nome_cliente)
+VALUES ("Raquel"),
+    ("Sofia"),
+    ("Pedro"),
+    ("Julia"),
+    ("Josepe"),
+    ("João"),
+    ("Eduardo"),
+    ("Kauan"),
+    ("HemisferioSul"),
+    ("Lucas");
 
+    INSERT INTO contatos_cliente (contato_cliente, cliente_id)
+VALUES ('raquel@gmail.com', 1),
+    ('sofia@gmail.com', 2),
+    ('pedro@gmail.com', 3),
+    ('julia@gmail.com', 4),
+    ('josepe@gmail.com', 5),
+    ('joao@gmail.com', 6),
+    ('eduardo@gmail.com', 7),
+    ('kauan@gmail.com', 8),
+    ('hemisferiosul@gmail.com', 9),
+    ('lucas2@gmail.com', 10);
 
+    INSERT INTO modelos (fabricante, modelo)
+VALUES
+('Toyota', 'Corolla'),
+('Honda', 'Civic'),
+('Chevrolet', 'Onix'),
+('Volkswagen', 'Golf'),
+('Ford', 'Mustang'),
+('Fiat', 'Uno'),
+('Hyundai', 'HB20'),
+('Nissan', 'Sentra'),
+('BMW', '320i'),
+('Mercedes-Benz', 'C180');
 
+INSERT INTO veiculos (cliente_id, modelo_carro_cliente, placa, ano, cor)
+VALUES
+    (1, 'Corolla', 'ABC1A23', 2022, 'Prata'),
+    (2, 'Civic', 'DEF2B34', 2023, 'Preto'),
+    (3, 'Onix', 'GHI3C45', 2021, 'Branco'),
+    (4, 'Golf', 'JKL4D56', 2020, 'Azul'),
+    (5, 'Mustang', 'MNO5E67', 2024, 'Vermelho'),
+    (6, 'Uno', 'PQR6F78', 2015, 'Branco'),
+    (7, 'HB20', 'STU7G89', 2022, 'Cinza'),
+    (8, 'Sentra', 'VWX8H90', 2023, 'Prata'),
+    (9, '320i', 'YZA9J12', 2021, 'Preto'),
+    (10, 'C180', 'BCD0K34', 2024, 'Branco');
+
+    INSERT INTO orcamentos (id_nome_cliente, id_veiculos, id_pecas_utilizadas, a_pagar) VALUES 
+(7, 2, 1, 299.90),
+(1, 2, 2, 420.70),
+(5, 5, 5, 2345.00),
+(4, 7, 4, 329.99),
+(6, 2, 6, 350.00),
+(2, 5, 7, 100.50),
+(1, 2, 6, 350.00),
+(3, 4, 3, 80.00),
+(1, 2, 1, 299.90);
+
+INSERT INTO pagamentos (id, id_nome, id_valor, pagamento) VALUES 
+(NULL, '2', '2', '1'),
+(NULL, '3', '3', '1'),
+(NULL, '4', '4', '1'),
+(NULL, '5', '5', '0'),
+(NULL, '6', '6', '1');
+
+INSERT INTO pecas_utilizadas (nome_pecas, valor, quantidade, especificacao) VALUES
+('Pneus', 299.90, 20, 'novo'),
+('Virabrequim', 420.70, 7, 'novo'),
+('Correia Dentada', 80.00, 12, 'novo'),
+('Pistao', 329.99, 5, 'novo'),
+('Retificação', 2345.00, 1, 'retificação completa'),
+('Radiador de água', 350.00, 3, 'usado'),
+('Bomba de combustível', 100.50, 2, 'nova e seminova');
+
+INSERT INTO pecas (nome, preco_custo, quantidade, descricao)
+VALUES
+('Pneus', 299.90, 20, 'novo'),
+('Virabrequim', 420.70, 7, 'novo'),
+('Correia Dentada', 80.00, 12, 'novo'),
+('Pistao', 329.99, 5, 'novo'),
+('Retificação', 2345.00, 1, 'retificação completa'),
+('Radiador de água', 350.00, 3, 'usado'),
+('Bomba de combustível', 100.50, 2, 'nova e seminova');
+
+INSERT INTO servicos (nome_servico, descricao, hora_inicio, tempo_estimado, valor)
+VALUES 
+('clinico geral', '• Diagnóstico inicial. Identifica barulhos, vazamentos, luzes acesas no painel e falhas de funcionamento.
+• Manutenção preventiva. Realiza troca de óleo, filtros, velas, correias e fluídos.
+• Reparos básicos e intermediários. Cuida de freios, suspensão, embreagem e pequenos ajustes no motor.
+• Encaminhamento. Quando o defeito exige equipamentos específicos ou conhecimento profundo em uma área — como câmbio automático, injeção eletrônica complexa, ar-condicionado ou funilaria —, ele encaminha o carro para um mecânico especialista.', 
+CURTIME(), '00:15:00', 25.00),
+
+INSERT INTO especialidades (especialidade, descricao)
+VALUES 
+('clinico geral', 'é o profissional polivalente. Faz revisões basicas, troca de oleo, correias, filtros, freios e suspensão simples'),
+('retificador', 'especialista em mecanica pesada. Sabe desmontar motores por completo, fazer medições de precisão, ajustar folgas e montar cabeçotes e blocos'),
+('diagnosticador', 'domina o uso de scanner automotivo, osciloscopio, leitura de diagramas eletricos e analise de gases para achar falhas intermitentes sem ficar trocando peças por tentativa e erro'),
+('autoeletrico', 'focado exclusivamente na parte eletrica: alternadores, motores de partida, chicotes, curtos-circuitos, fusiveis e iluminação'),
+('cambista', 'focado em caixas de câmbio manuais, automatizadas ou automaticas(que exigem conhecimento em hidraulica e eletronica de mecatronica)'),
+('alinhador', 'especialista em geometria veicular (cambagem, caster, convergencia) e diagnostico fino de ruidos e folgas na suspensão e direção'),
+('tecnico em ar-condicionado', 'especializado em climatização automotiva, manuseio de gases refrigerantes, testes de pressão e reparo de compressores'),
+('funileiro-pintor_automotivo', 'profissional da estetica estrutural.'),
+('auxiliar', 'profissional em inicio de carreira que auxilia na desmontagem basica, limpeza de peças, organização de ferramentas e serviços rapidos');
+
+INSERT INTO funcionarios (funcionario_nome, especialidade_id, cargo, ativo)
+VALUES
+('André', 1, 'gerente', 1),
+('Luca', 2, 'operador', 1),
+('José', 3, 'operador', 1),
+('Daniel', 4, 'operador', 1),
+('Sebastian', 5, 'operador', 1),
+('Eduardo', 6, 'operador', 1),
+('Danilo', 7, 'operador', 1),
+('João', 8, 'operador', 1),
+('Mohammed', 9, 'operador', 1);
+('Felipe', 1, 'ajudante', 1),
+('Brian', 2, 'ajudante', 1),
+('Wesley', 3, 'ajudante', 1),
+('Diney', 4, 'ajudante', 1),
+('Pedro', 5, 'ajudante', 1),
+('Miguel', 6, 'ajudante', 1),
+('Viktor', 7, 'ajudante', 1),
+('Alexandre', 8, 'ajudante', 1),
+('Paulo', 9, 'ajudante', 0);
+
+INSERT INTO ordens_servico (veiculo_id, status_id, funcionario_id, data_abertura, data_fechamento)
+VALUES
+(2, 1, 15, '2026-12-01 23:50:56', '2027-01-30 23:50:56');
+(2, 2, 11, '2026-12-02 00:07:09', '2027-01-31 21:07:09');
+(5, 1, 11, '2027-02-01 21:28:29', '2027-02-28 21:28:29');
+(7, 3, 20, '2026-11-01 21:33:35', '2026-11-17 21:33:35');
+(2, 3, 19, '2026-10-23 21:46:45', '2026-11-10 21:46:45');
+(5, 2, 13, '2026-11-28 19:02:38', '2026-12-09 19:02:38');
+(2, 1, 22, '2026-12-11 19:11:03', '2026-12-20 19:11:03');
+(4, 1, 18, '2027-01-06 19:26:48', '2027-01-09 19:26:48');
+(2, 3, 12, '2026-11-02 21:53:53', '2026-11-06 21:53:53');
+
+INSERT INTO status_ordem (estado)
+VALUES
+('aguardando'),
+('em_andamento'),
+('finalizado');
+
+INSERT INTO compras_pecas (id_fornecedor, data_compra, valor_total) VALUES
+(6, '2026-10-01', 5998.00),
+(1, '2026-10-05', 4594.85),
+(1, '2026-10-10', 960.00),
+(4, '2026-10-15', 201.00),
+(8, '2026-10-20', 1050.00);
+
+INSERT INTO estoque_pecas (id_peca, quantidade_atual, estoque_minimo) VALUES
+(1, 20, 8),
+(2, 7, 2),
+(3, 12, 4),
+(4, 5, 2),
+(6, 3, 1),
+(7, 2, 2);
+
+INSERT INTO fornecedores (nome, cnpj, telefone, email) VALUES
+('Auto Peças Brasil', '12.345.678/0001-01', '(11) 3333-1001', 'vendas@autopecasbrasil.com'),
+('Distribuidora Freio Forte', '23.456.789/0001-02', '(11) 3333-1002', 'contato@freioforte.com'),
+('Lubrificantes Rocha', '34.567.890/0001-03', '(19) 3333-1003', 'pedidos@lubrocha.com'),
+('Elétrica Automotiva Silva', '45.678.901/0001-04', '(11) 3333-1004', 'silva@eletricaauto.com'),
+('Suspensão Total', '56.789.012/0001-05', '(13) 3333-1005', 'vendas@suspensaototal.com'),
+('Pneus e Rodas Center', '67.890.123/0001-06', '(11) 3333-1006', 'contato@pneuscenter.com'),
+('Filtros Nacional', '78.901.234/0001-07', '(15) 3333-1007', 'comercial@filtrosnacional.com'),
+('Clima Car Peças', '89.012.345/0001-08', '(11) 3333-1008', 'vendas@climacar.com');
+
+INSERT INTO itens_compra (id_compra, id_peca, quantidade, valor_unitario) VALUES
+(1, 1, 20, 299.90),
+(2, 2, 7, 420.70),
+(2, 4, 5, 329.99),
+(3, 3, 12, 80.00),
+(4, 7, 2, 100.50),
+(5, 6, 3, 350.00);
+
+INSERT INTO movimentacoes_pecas (id_peca, id_uso, tipo, quantidade, data_hora, origem) VALUES
+(1, NULL, 'ENTRADA', 20, '2026-10-01 09:00:00', 'Compra 1'),
+(2, NULL, 'ENTRADA', 7, '2026-10-05 09:00:00', 'Compra 2'),
+(4, NULL, 'ENTRADA', 5, '2026-10-05 09:00:00', 'Compra 2'),
+(3, NULL, 'ENTRADA', 12, '2026-10-10 09:00:00', 'Compra 3'),
+(7, NULL, 'ENTRADA', 2, '2026-10-15 09:00:00', 'Compra 4'),
+(6, NULL, 'ENTRADA', 3, '2026-10-20 09:00:00', 'Compra 5');
 
 
 
