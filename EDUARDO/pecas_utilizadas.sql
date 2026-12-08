@@ -1,12 +1,12 @@
 CREATE TABLE pecas_utilizadas(
-    id INT PRIMARY KEY, 
-    nome VARCHAR(120)NOT NULL,
+    id INT AUTO_INCREMENT PRIMARY KEY, 
+    nome_pecas VARCHAR(120)NOT NULL,
     valor DECIMAL (10,2) NOT NULL,
     quantidade INT NOT NULL,
     especificacao TEXT NOT NULL
 );
 
-INSERT INTO pecas_utilizadas (nome, valor, quantidade, especificacao) VALUES
+INSERT INTO pecas_utilizadas (nome_pecas, valor, quantidade, especificacao) VALUES
 ('Pneus', 299.90, 20, 'novo'),
 ('Virabrequim', 420.70, 7, 'novo'),
 ('Correia Dentada', 80.00, 12, 'novo'),
