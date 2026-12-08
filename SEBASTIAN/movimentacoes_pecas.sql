@@ -8,7 +8,7 @@ CREATE TABLE IF NOT EXISTS movimentacoes_pecas (
     quantidade INT NOT NULL,
     data_hora DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     origem VARCHAR(100),
-    FOREIGN KEY (id_peca) REFERENCES pecas(id_peca),
+    FOREIGN KEY (id_peca) REFERENCES pecas(id),
     FOREIGN KEY (id_uso) REFERENCES pecas_utilizadas(id)
 );
 
