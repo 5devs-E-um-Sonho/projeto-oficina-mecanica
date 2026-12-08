@@ -2,10 +2,10 @@
 CREATE TABLE IF NOT EXISTS modelos (
     id INT AUTO_INCREMENT PRIMARY KEY,
     fabricante VARCHAR(50) NOT NULL,
-    modelo VARCHAR(50) NOT NULL,
-)
+    modelo  VARCHAR(50) NOT NULL UNIQUE
+);
 
-INSERT INTO fabricante (fabricante, modelo)
+INSERT INTO modelos (fabricante, modelo)
 VALUES
 ('Toyota', 'Corolla'),
 ('Honda', 'Civic'),

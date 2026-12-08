@@ -6,7 +6,7 @@ CREATE TABLE IF NOT EXISTS contatos_cliente (
     FOREIGN KEY (cliente_id) REFERENCES clientes(id)
 );
 
-INSERT INTO clientes (contato_cliente, cliente_id)
+INSERT INTO contatos_cliente (contato_cliente, cliente_id)
 VALUES ('raquel@gmail.com', 1),
     ('sofia@gmail.com', 2),
     ('pedro@gmail.com', 3),
