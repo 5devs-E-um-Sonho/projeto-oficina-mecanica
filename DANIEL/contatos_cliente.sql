@@ -2,6 +2,7 @@
 CREATE TABLE IF NOT EXISTS contatos_cliente (
     id INT AUTO_INCREMENT PRIMARY KEY,
     contato_cliente VARCHAR(100) UNIQUE NOT NULL,
+    cliente_id INT NOT NULL,
     FOREIGN KEY (cliente_id) REFERENCES clientes(id)
 );
 

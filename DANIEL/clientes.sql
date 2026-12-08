@@ -1,12 +1,10 @@
 --DANIEL
 CREATE TABLE IF NOT EXISTS clientes (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    nome_cliente VARCHAR(50) NOT NULL,
-    contato_cliente VARCHAR(100) UNIQUE NOT NULL,
-    FOREIGN KEY (contato) REFERENCES contatos_clientes(contato_cliente),
+    nome_cliente VARCHAR(50) NOT NULL
 );
 
-INSERT INTO clientes (nome_cliente, veiculo_id, contato_cliente)
+INSERT INTO clientes (nome_cliente, veiculo_id)
 VALUES ("Raquel", 1, "raquel@gmail.com"),
     ("Sofia", 2, "sofia@gmail.com"),
     ("Pedro", 3, "pedro@gmail.com"),
