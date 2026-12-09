@@ -11,9 +11,34 @@ CREATE TABLE IF NOT EXISTS servicos (
 
 INSERT INTO servicos (nome_servico, descricao, hora_inicio, tempo_estimado, valor)
 VALUES 
-('clinico geral', '• Diagnóstico inicial. Identifica barulhos, vazamentos, luzes acesas no painel e falhas de funcionamento.
-• Manutenção preventiva. Realiza troca de óleo, filtros, velas, correias e fluídos.
-• Reparos básicos e intermediários. Cuida de freios, suspensão, embreagem e pequenos ajustes no motor.
-• Encaminhamento. Quando o defeito exige equipamentos específicos ou conhecimento profundo em uma área — como câmbio automático, injeção eletrônica complexa, ar-condicionado ou funilaria —, ele encaminha o carro para um mecânico especialista.', 
-CURTIME(), '00:15:00', 25.00),
+('Troca de oleo', 'Substituicao do oleo do motor e verificacao do nivel.', '08:00:00', '00:30:00', 120.00),
+
+('Alinhamento', 'Ajuste dos angulos das rodas para melhorar a dirigibilidade.', '08:30:00', '00:45:00', 90.00),
+
+('Balanceamento', 'Correcao do balanceamento das rodas do veiculo.', '09:00:00', '00:30:00', 70.00),
+
+('Troca de pneus', 'Remocao dos pneus antigos e instalacao de pneus novos.', '09:30:00', '01:00:00', 180.00),
+
+('Revisao de freios', 'Inspecao dos componentes do sistema de freios.', '10:00:00', '01:00:00', 150.00),
+
+('Troca de bateria', 'Remocao da bateria antiga e instalacao de uma nova.', '10:30:00', '00:30:00', 80.00),
+
+('Limpeza de bicos', 'Limpeza dos bicos injetores do sistema de alimentacao.', '11:00:00', '01:00:00', 160.00),
+
+('Troca de amortecedores', 'Substituicao dos amortecedores dianteiros ou traseiros.', '11:30:00', '02:00:00', 250.00),
+
+('Revisao de suspensao', 'Verificacao das pecas e componentes da suspensao.', '12:00:00', '01:30:00', 190.00),
+
+('Troca de correia', 'Substituicao da correia do motor conforme necessidade.', '13:00:00', '02:00:00', 280.00),
+
+('Higienizacao do ar', 'Limpeza do sistema de ventilacao e ar condicionado.', '13:30:00', '01:00:00', 130.00),
+
+('Troca de velas', 'Substituicao das velas de ignicao do motor.', '14:00:00', '00:45:00', 110.00),
+
+('Diagnostico eletronico', 'Analise dos sistemas eletronicos utilizando scanner automotivo.', '14:30:00', '00:40:00', 100.00),
+
+('Troca de filtro de ar', 'Remocao e substituicao do filtro de ar do motor.', '15:00:00', '00:20:00', 65.00),
+
+('Revisao do sistema de arrefecimento', 'Verificacao do radiador, mangueiras e liquido de arrefecimento.', '15:30:00', '01:00:00', 140.00);
+
 
