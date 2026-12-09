@@ -157,7 +157,7 @@ CREATE TABLE IF NOT EXISTS itens_servico_ordem (
 ------------------------------------------------------------------
 ------------------------------------------------------------------
 
-INSERIR DADOS: 
+--INSERIR DADOS: 
 
 INSERT INTO clientes (nome_cliente)
 VALUES ("Raquel"),
