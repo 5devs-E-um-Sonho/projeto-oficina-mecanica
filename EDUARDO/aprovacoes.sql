@@ -5,8 +5,7 @@ CREATE TABLE aprovacoes(
     FOREIGN KEY (id_orcamento) REFERENCES orcamentos(id)
 );
 
-INSERT INTO aprovacoes (id_orcamento, status)
-VALUES
+INSERT INTO aprovacoes (id_orcamento, status) VALUES
 (1, 'Aprovado'),
 (2, 'Aprovado'),
 (3, 'Reprovado'),
