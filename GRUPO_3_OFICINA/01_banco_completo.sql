@@ -151,3 +151,8 @@ CREATE TABLE IF NOT EXISTS itens_servico_ordem (
     FOREIGN KEY (id_servico) REFERENCES servicos(id),
     FOREIGN KEY (id_funcionario) REFERENCES funcionarios(id)
 );
+
+------------------------------------------------------------------
+------------------------------------------------------------------
+------------------------------------------------------------------
+--INSERIR DADOS: 
