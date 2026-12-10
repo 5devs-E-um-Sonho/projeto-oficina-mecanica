@@ -25,13 +25,13 @@ VALUES
 
 INSERT INTO veiculos (cliente_id, modelo_carro_cliente, placa, ano, cor)
 VALUES
-    (11, 'X5', 'CH400000', 2001, 'Prata'),
-    (12, 'SW4', 'C2H60000', 2002, 'Preto'),
-    (13, 'City', 'C3H80000', 2003, 'Roxo'),
-    (14, 'Chevette', 'C4Hdez00', 2004, 'Violeta'),
-    (15, 'Gol', 'C5H12000', 2005, 'Vermelho'),
-    (16, 'Ka', 'C6H140000', 2006, 'Bege'),
-    (17, 'Argo', 'C7H16000', 2007, 'Preto'),
-    (18, 'Creta', 'C8H180000', 2008, 'Prata'),
-    (19, 'Kicks', 'LALALALA', 2026, 'Rosa'),
-    (20, 'Cla', 'ILOVEAU0', 2000, 'Cinza');
+    (11, 'X5', 'CH40000', 2001, 'Prata'),
+    (12, 'SW4', 'C2H6000', 2002, 'Preto'),
+    (13, 'City', 'C3H8000', 2003, 'Roxo'),
+    (14, 'Chevette', 'C4Hdez0', 2004, 'Violeta'),
+    (15, 'Gol', 'C5H1200', 2005, 'Vermelho'),
+    (16, 'Ka', 'C6H14000', 2006, 'Bege'),
+    (17, 'Argo', 'C7H1600', 2007, 'Preto'),
+    (18, 'Creta', 'C8H18000', 2008, 'Prata'),
+    (19, 'Kicks', 'LALALAA', 2026, 'Rosa'),
+    (20, 'Cla', 'ILOVEAU', 2000, 'Cinza');

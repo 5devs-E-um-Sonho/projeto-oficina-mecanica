@@ -1,0 +1,82 @@
+============================================================
+                            DANIEL
+============================================================
+-clientes.sql:
+    -id: identificador exclusivo.
+        -Tipo: INT
+        -Pemite NULL: não 
+        -Chaves: PK
+        -Único: sim(pk)
+        -Padrão: --
+    -nome_cliente: armazena o nome do cliente.
+        -Tipo: VARCHAR
+        -Pemite NULL: não 
+        -Chaves: --
+        -Único: não
+        -Padrão: --
+------------------------------------------------------------
+-contatos_cliente.sql:
+    -id: identificador exclusivo.
+        -Tipo: INT
+        -Pemite NULL: não 
+        -Chaves: PK
+        -Único: sim(pk)
+        -Padrão: --
+    -contato_cliente: armazena o email do cliente
+        -Tipo: VARCHAR
+        -Pemite NULL: não 
+        -Chaves: --
+        -Único: não
+        -Padrão: -- 
+    -cliente_id: armazena o email do cliente
+        -Tipo: VARCHAR
+        -Pemite NULL: não 
+        -Chaves: FK(clientes->id)
+        -Único: não
+        -Padrão: -- 
+------------------------------------------------------------
+-modelos.sql:
+    -id: identificador exclusivo.
+        -Tipo: INT
+        -Pemite NULL: não 
+        -Chaves: PK
+        -Único: sim(pk)
+        -Padrão: --
+    -fabricante: indica qual o fabricante de cada modelo
+        -Tipo: VARCHAR
+        -Pemite NULL: não 
+        -Chaves: --
+        -Padrão: --
+    -modelo: indica qual o modelo de cada veiculo
+        -Tipo: VARCHAR
+        -Pemite NULL: não 
+        -Chaves: --
+        -Único: não
+        -Padrão: --
+------------------------------------------------------------
+-modelos.sql:
+    -id: identificador exclusivo.
+        -Tipo: INT
+        -Pemite NULL: não 
+        -Chaves: PK
+        -Único: sim(pk)
+        -Padrão: --
+    -fabricante: indica qual o fabricante de cada modelo
+        -Tipo: VARCHAR
+        -Pemite NULL: não 
+        -Chaves: --
+        -Padrão: --
+    -modelo: indica qual o modelo de cada veiculo
+        -Tipo: VARCHAR
+        -Pemite NULL: não 
+        -Chaves: --
+        -Único: sim
+        -Padrão: --
+------------------------------------------------------------
+-modelos.sql:
+    -id: identificador exclusivo.
+        -Tipo: INT
+        -Pemite NULL: não 
+        -Chaves: PK
+        -Único: sim(pk)
+        -Padrão: --
