@@ -15,16 +15,4 @@ VALUES ("Raquel"),
     ("Kauan"),
     ("HemisferioSul"),
     ("Lucas");
-INSERT INTO clientes (nome_cliente)
-VALUES
- ("Metano"),
-    ("Etano"),
-    ("Propano"),
-    ("Butano"),
-    ("Pentano"),
-    ("Hexano"),
-    ("Heptano"),
-    ("Octano"),
-    ("HemisferioNorte"),
-    ("DomPedroII");
 

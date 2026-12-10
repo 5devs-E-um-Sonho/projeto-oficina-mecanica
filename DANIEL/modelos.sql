@@ -17,16 +17,3 @@ VALUES
 ('Nissan', 'Sentra'),
 ('BMW', '320i'),
 ('Mercedes-Benz', 'C180');
-
-INSERT INTO modelos (fabricante, modelo)
-VALUES
-('BMW', 'X5'),
-('Toyota', 'SW4'),
-('Honda', 'City'),
-('Chevrolet', 'Chevette'),
-('Volkswagen', 'Gol'),
-('Ford', 'Ka'),
-('Fiat', 'Argo'),
-('Hyundai', 'Creta'),
-('Nissan', 'Kicks'),
-('Mercedes-Benz', 'Cla');
