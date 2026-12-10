@@ -6,9 +6,9 @@ CREATE TABLE IF NOT EXISTS itens_servico_ordem (
     tempo DECIMAL(6,2),
     valor_cobrado DECIMAL(10,2),
 
-    FOREIGN KEY (id_ordem) REFERENCES ordens_servico(id_ordem),
-    FOREIGN KEY (id_servico) REFERENCES servicos(id_servico),
-    FOREIGN KEY (id_funcionario) REFERENCES funcionarios(id_funcionario)
+    FOREIGN KEY (id_ordem) REFERENCES ordens_servico(id),
+    FOREIGN KEY (id_servico) REFERENCES servicos(id),
+    FOREIGN KEY (id_funcionario) REFERENCES funcionarios(id)
 );
 INSERT INTO itens_servico_ordem
 (id_ordem, id_servico, id_funcionario, tempo, valor_cobrado)
