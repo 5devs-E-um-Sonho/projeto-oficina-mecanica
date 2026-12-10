@@ -4,7 +4,7 @@ CREATE TABLE IF NOT EXISTS diagnosticos (
     descricao TEXT,
     data_diagnostico DATE,
 
-    FOREIGN KEY (id_ordem) REFERENCES ordens_servico(id_ordem)
+    FOREIGN KEY (id_ordem) REFERENCES ordens_servico(id)
 );
 INSERT INTO diagnosticos
 (id_ordem, descricao, data_diagnostico)
