@@ -3,7 +3,6 @@
 CREATE TABLE IF NOT EXISTS movimentacoes_pecas (
     id_movimentacao INT AUTO_INCREMENT PRIMARY KEY,
     id_peca INT NOT NULL,
-    id_uso INT NULL UNIQUE,
     tipo VARCHAR(20) NOT NULL,
     quantidade INT NOT NULL,
     data_hora DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
