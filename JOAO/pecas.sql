@@ -34,4 +34,5 @@ VALUES
 ('Rolamento de roda', 85.00, 8, 'novo'),
 ('Coxim do motor', 110.00, 6, 'novo'),
 ('Sensor de temperatura', 75.00, 9, 'novo'),
-('Mangueira do radiador', 65.00, 10, 'novo');
+('Mangueira do radiador', 65.00, 10, 'novo'),
+('chicote de comunicação', 200.00, 3, 'novo');
