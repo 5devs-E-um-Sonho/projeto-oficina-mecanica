@@ -5,8 +5,8 @@ CREATE TABLE IF NOT EXISTS historico_status (
     data_hora DATETIME,
     observacao TEXT,
 
-    FOREIGN KEY (id_ordem) REFERENCES ordens_servico(id_ordem),
-    FOREIGN KEY (id_status) REFERENCES status_ordem(id_status)
+    FOREIGN KEY (id_ordem) REFERENCES ordens_servico(id),
+    FOREIGN KEY (id_status) REFERENCES status_ordem(id)
 );
 INSERT INTO historico_status
 (id_ordem, id_status, data_hora, observacao)
