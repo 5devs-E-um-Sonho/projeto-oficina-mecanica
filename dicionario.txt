@@ -28,7 +28,7 @@
         -Chaves: --
         -Único: não
         -Padrão: -- 
-    -cliente_id: armazena o email do cliente
+    -cliente_id: armazena o id do cliente
         -Tipo: VARCHAR
         -Pemite NULL: não 
         -Chaves: FK(clientes->id)
@@ -73,10 +73,37 @@
         -Único: sim
         -Padrão: --
 ------------------------------------------------------------
--modelos.sql:
+-veiculos.sql:
     -id: identificador exclusivo.
         -Tipo: INT
         -Pemite NULL: não 
         -Chaves: PK
         -Único: sim(pk)
         -Padrão: --
+    -cliente_id: armazena o email do cliente
+        -Tipo: VARCHAR
+        -Pemite NULL: não 
+        -Chaves: FK(clientes->id)
+        -Único: não
+        -Padrão: -- 
+    -modelo_carro_cliente: indica o modelo do carro pertencente ao clinete.
+        -Tipo: VARCHAR
+        -Pemite NULL: não 
+        -Chaves: FK
+        -Único: sim(fk)
+        -Padrão: --
+    -cor: indica a cor do veículo.
+        -Tipo: VARCHAR
+        -Pemite NULL: sim 
+        -Chaves: --
+        -Único: não
+        -Padrão: --
+    -ANO: indica o ano de lançamento do veículo.
+        -Tipo: YEAR
+        -Pemite NULL: não 
+        -Chaves: --
+        -Único: não
+        -Padrão: --
+============================================================
+                           EDUARDO
+============================================================
