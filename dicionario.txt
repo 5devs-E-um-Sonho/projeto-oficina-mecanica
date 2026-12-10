@@ -31,7 +31,7 @@
     -cliente_id: armazena o id do cliente
         -Tipo: VARCHAR
         -Pemite NULL: não 
-        -Chaves: FK(clientes->id)
+        -Chaves: FK(clientes.sql->id)
         -Único: não
         -Padrão: -- 
 ------------------------------------------------------------
@@ -80,16 +80,16 @@
         -Chaves: PK
         -Único: sim(pk)
         -Padrão: --
-    -cliente_id: armazena o email do cliente
-        -Tipo: VARCHAR
+    -cliente_id: armazena o id do cliente
+        -Tipo: INT
         -Pemite NULL: não 
-        -Chaves: FK(clientes->id)
+        -Chaves: FK(clientes.sql->id)
         -Único: não
         -Padrão: -- 
     -modelo_carro_cliente: indica o modelo do carro pertencente ao clinete.
         -Tipo: VARCHAR
         -Pemite NULL: não 
-        -Chaves: FK
+        -Chaves: FK(modelos.sql->modelo)
         -Único: sim(fk)
         -Padrão: --
     -cor: indica a cor do veículo.
@@ -107,3 +107,35 @@
 ============================================================
                            EDUARDO
 ============================================================
+-orcamentos.sql: 
+    -id: identificador exclusivo.
+        -Tipo: INT
+        -Pemite NULL: não 
+        -Chaves: PK
+        -Único: sim(pk)
+        -Padrão: --
+    -id_cliente: armazena o id do cliente
+        -Tipo: INT
+        -Pemite NULL: não 
+        -Chaves: FK(clientes.sql->id)
+        -Único: não
+        -Padrão: -- 
+    -id_veiculos: armazena o id do veiculo do cliente
+        -Tipo: INT
+        -Pemite NULL: não 
+        -Chaves: FK(veiculos.sql->id)
+        -Único: não
+        -Padrão: -- 
+    -id_pecas_utilizadas: armazena o id das peças utilizadas
+        -Tipo: INT
+        -Pemite NULL: não 
+        -Chaves: FK(pecas_utilizadas.sql->id)
+        -Único: não
+        -Padrão: -- 
+    -a_pagar: armazena o id das peças utilizadas
+        -Tipo: INT
+        -Pemite NULL: não 
+        -Chaves: FK(pecas_utilizadas.sql->id)
+        -Único: não
+        -Padrão: -- 
+------------------------------------------------------------
