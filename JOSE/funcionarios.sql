@@ -4,8 +4,9 @@ CREATE TABLE IF NOT EXISTS funcionarios (
 id INT AUTO_INCREMENT PRIMARY KEY,
 funcionario_nome VARCHAR(167) NOT NULL,
 especialidade_id INT NOT NULL,
+cargo ENUM ("gerente", "operador", "ajudante"),
+ativo BOOLEAN DEFAULT 1,
 FOREIGN KEY (especialidade_id) REFERENCES especialidades(id)
-
 );
 
 INSERT INTO funcionarios (funcionario_nome, especialidade_id, cargo, ativo)
@@ -18,10 +19,7 @@ VALUES
 ('Eduardo', 6, 'operador', 1),
 ('Danilo', 7, 'operador', 1),
 ('João', 8, 'operador', 1),
-('Mohammed', 9, 'operador', 1);
-
-INSERT INTO funcionarios (funcionario_nome, especialidade_id, cargo, ativo)
-VALUES
+('Mohammed', 9, 'operador', 1),
 ('Felipe', 1, 'ajudante', 1),
 ('Brian', 2, 'ajudante', 1),
 ('Wesley', 3, 'ajudante', 1),
@@ -30,7 +28,10 @@ VALUES
 ('Miguel', 6, 'ajudante', 1),
 ('Viktor', 7, 'ajudante', 1),
 ('Alexandre', 8, 'ajudante', 1),
-('Paulo', 9, 'ajudante', 0);
+('Paulo', 9, 'ajudante', 0),
+('Rebeca', 1, 'operador', 1),
+('Paula', 2, 'operador', 1);
+
 
 --ALTER TABLE funcionarios (
 --ADD cargo VARCHAR(120) NOT NULL,
