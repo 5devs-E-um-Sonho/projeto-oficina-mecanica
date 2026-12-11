@@ -139,3 +139,17 @@
         -Único: não
         -Padrão: -- 
 ------------------------------------------------------------
+-aprovacoes.sql: 
+    -id: identificador exclusivo.
+        -Tipo: INT
+        -Pemite NULL: não 
+        -Chaves: PK
+        -Único: sim(pk)
+        -Padrão: -- 
+    -id_orcamento: identificador exclusivo.
+        -Tipo: INT
+        -Pemite NULL: não 
+        -Chaves: --
+        -Único: não
+        -Padrão: --
+        
