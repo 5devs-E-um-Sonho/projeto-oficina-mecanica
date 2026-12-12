@@ -34,8 +34,8 @@ SELECT * FROM pecas_utilizadas WHERE valor > 50;
 --q12 peças utilizadas novas com valor entre 300 e 2500
 SELECT * FROM pecas_utilizadas WHERE valor BETWEEN 300 AND 2500 AND especificacao = "novo";
 
---q13 todas garantias de entre 1 e 3 meses, e de 6 meses a 1 ano
-SELECT * FROM garantias WHERE tempo_garantia IN ("6 meses a 1 ano","1 a 3 meses");
+--q13 todas garantias de entre 3 e 6 meses, e de 6 meses a 1 ano
+SELECT * FROM garantias WHERE tempo_garantia IN ("6 meses a 1 ano","3 a 6 meses");
 
 --q14 fornecedores que tem a palavra peças no Nome
 SELECT * FROM fornecedores WHERE nome LIKE "%Peças%";
