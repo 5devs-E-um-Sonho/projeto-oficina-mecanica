@@ -16,4 +16,14 @@ VALUES
 ('Hyundai', 'HB20'),
 ('Nissan', 'Sentra'),
 ('BMW', '320i'),
-('Mercedes-Benz', 'C180');
+('Mercedes-Benz', 'C180'),
+('Toyota', 'Hilux'),
+('Honda', 'Accord'),
+('Chevrolet', 'Camaro'),
+('Volkswagen', 'Jetta'),
+('Ford', 'Ranger'),
+('Fiat', 'Argo'),
+('Hyundai', 'Tucson'),
+('Nissan', 'Kicks'),
+('BMW', 'X5'),
+('Mercedes-Benz', 'GLA 200');

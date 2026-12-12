@@ -16,4 +16,15 @@ VALUES
     ('eduardo@gmail.com','(41) 98702-5964'),
     ('kauan@gmail.com', '(41) 99347-1208'),
     ('hemisferiosul@gmail.com','(44) 98126-4593'),
-    ('lucas2@gmail.com', '(41) 99580-3716');
+    ('lucas2@gmail.com', '(41) 99580-3716'),
+    ('metano@gmail.com', '(41) 99732-8146'),
+    ('propano@gmail.com', '(41) 98415-6073'),
+    ('butano@gmail.com', '(41) 99608-2419'),
+    ('pentano@gmail.com', '(42) 98871-3350'),
+    ('hexano@gmail.com', '(41) 99264-7180'),
+    ('heptano@gmail.com', '(43) 99153-8827'),
+    ('octano@gmail.com', '(41) 98702-5964'),
+    ('dompedroii@gmail.com', '(41) 99347-1208'),
+    ('dimetilhexanodiol@gmail.com', '(44) 98126-4593'),
+    ('ypsilon@gmail.com', '(41) 99580-3716'),
+    ('dablio@gmail.com', '(41) 98231-6047');
