@@ -1,24 +1,34 @@
 --DANIEL
 CREATE TABLE IF NOT EXISTS veiculos (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    cliente_id INT NOT NULL,
-    modelo_carro_cliente VARCHAR(100) NOT NULL,
-    ano YEAR NOT NULL,
-    cor VARCHAR(30),
-    placa VARCHAR(8) UNIQUE NOT NULL,
-    FOREIGN KEY (cliente_id) REFERENCES clientes(id),
-    FOREIGN KEY (modelo_carro_cliente) REFERENCES modelos(modelo)
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ modelo_carro_cliente VARCHAR(100) NOT NULL,
+ ano YEAR NOT NULL,
+ cor VARCHAR(30),
+ placa VARCHAR(8) UNIQUE NOT NULL,
+ FOREIGN KEY (cliente_id) REFERENCES clientes(id),
+ FOREIGN KEY (modelo_carro_cliente) REFERENCES modelos(modelo)
 );
 
 INSERT INTO veiculos (cliente_id, modelo_carro_cliente, placa, ano, cor)
 VALUES
-    (1, 'Corolla', 'ABC1A23', 2022, 'Prata'),
-    (2, 'Civic', 'DEF2B34', 2023, 'Preto'),
-    (3, 'Onix', 'GHI3C45', 2021, 'Branco'),
-    (4, 'Golf', 'JKL4D56', 2020, 'Azul'),
-    (5, 'Mustang', 'MNO5E67', 2024, 'Vermelho'),
-    (6, 'Uno', 'PQR6F78', 2015, 'Branco'),
-    (7, 'HB20', 'STU7G89', 2022, 'Cinza'),
-    (8, 'Sentra', 'VWX8H90', 2023, 'Prata'),
-    (9, '320i', 'YZA9J12', 2021, 'Preto'),
-    (10, 'C180', 'BCD0K34', 2024, 'Branco');
+ (1, 'Corolla', 'ABC1A23', 2022, 'Prata'),
+ (2, 'Civic', 'DEF2B34', 2023, 'Preto'),
+ (3, 'Onix', 'GHI3C45', 2021, 'Branco'),
+ (4, 'Golf', 'JKL4D56', 2020, 'Azul'),
+ (5, 'Mustang', 'MNO5E67', 2024, 'Vermelho'),
+ (6, 'Uno', 'PQR6F78', 2015, 'Branco'),
+ (7, 'HB20', 'STU7G89', 2022, 'Cinza'),
+ (8, 'Sentra', 'VWX8H90', 2023, 'Prata'),
+ (9, '320i', 'YZA9J12', 2021, 'Preto'),
+ (10, 'C180', 'BCD0K34', 2024, 'Branco'),
+ (11, 'X5', 'CH40000', 2001, 'Prata'),
+ (12, 'SW4', 'C2H6000', 2002, 'Preto'),
+ (13, 'City', 'C3H8000', 2003, 'Roxo'),
+ (14, 'Chevette', 'C4Hdez0', 2004, 'Violeta'),
+ (15, 'Gol', 'C5H1200', 2005, 'Vermelho'),
+ (16, 'Ka', 'C6H14000', 2006, 'Bege'),
+ (17, 'Argo', 'C7H1600', 2007, 'Preto'),
+ (18, 'Creta', 'C8H18000', 2008, 'Prata'),
+ (19, 'Kicks', 'LALALAA', 2026, 'Rosa'),
+ (20, 'Cla', 'ILOVEAU', 2000, 'Cinza'),
+ (21, 'Fusca', 'XYZ1A21', 2010, 'Verde');
