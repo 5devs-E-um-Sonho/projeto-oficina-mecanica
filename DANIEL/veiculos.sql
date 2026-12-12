@@ -5,7 +5,6 @@ CREATE TABLE IF NOT EXISTS veiculos (
  ano YEAR NOT NULL,
  cor VARCHAR(30),
  placa VARCHAR(8) UNIQUE NOT NULL,
- FOREIGN KEY (cliente_id) REFERENCES clientes(id),
  FOREIGN KEY (modelo_carro_cliente) REFERENCES modelos(modelo)
 );
 
