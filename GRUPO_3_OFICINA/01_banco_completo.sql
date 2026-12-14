@@ -165,4 +165,5 @@ nbbbbbbbbbbbbbbbb
 ------------------------------------------------------------------
 ------------------------------------------------------------------
 --ALTERAR DADOS:
-aaaaaaaaaaaaadwdwd
+alterasndo carro do clinte de id 1
+UPDATE clientes SET carro_id = 3 WHERE id = 1;
