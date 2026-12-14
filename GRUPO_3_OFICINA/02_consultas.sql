@@ -43,4 +43,5 @@ SELECT * FROM fornecedores WHERE nome LIKE "%Peças%";
 --q15 peças com quantidade menor a 10 (precisam reposiçao)
 SELECT * FROM pecas WHERE quantidade < 7 OR descricao = "usado";
 
---q16 funcionarios com mais serviços concluidos 
+--q16 funcionarios com mais serviços concluidos
+
