@@ -43,19 +43,5 @@ SELECT * FROM fornecedores WHERE nome LIKE "%Peças%";
 --q15 peças com quantidade menor a 10 (precisam reposiçao)
 SELECT * FROM pecas WHERE quantidade < 7 OR descricao = "usado";
 
---q16 buscando as aprovaçoes aprovadas
-SELECT * FROM aprovacoes WHERE status = "aprovado"; 
-
---q17 buscando as aprovaçoes reprovadas
-SELECT * FROM aprovacoes WHERE status = "reprovado"; 
-
---q18 buscando as aprovaçoes em andamento
-SELECT * FROM aprovacoes WHERE status = "em andamento"; 
-
---q19 buscando valor medio de pagamento
-SELECT AVG(valor) AS valor_medio FROM pagamentos; 
-
---q20 buscando valor medio de pagamento
-SELECT * FROM pecas WHERE nome LIKE "f%";
-
+--q16 funcionarios com mais serviços concluidos
 
