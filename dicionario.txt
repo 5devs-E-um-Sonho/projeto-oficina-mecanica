@@ -1,155 +1,912 @@
+DICIONÁRIO DE DADOS — OFICINA MECÂNICA
 ============================================================
-                            DANIEL
+
+DANIEL
+------------------------------------------------------------
+clientes.sql
+------------------------------------------------------------
+
+-id: Identificador único do cliente.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-nome_cliente: Nome do cliente.
+-Tipo: VARCHAR(50)
+-Permite NULL: Não.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: Nenhum.
+
+-veiculo_id: Identificador do veículo relacionado ao cliente.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia veiculos(id).
+-Único: Não.
+-Padrão: Nenhum.
+-Correção: A relação deve ser revista. Para permitir que um cliente possua vários veículos, recomenda-se retirar veiculo_id de clientes e criar cliente_id em veiculos, referenciando clientes(id).
+
+-contato_id: Identificador do contato do cliente.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia contatos_cliente(id).
+-Único: Não.
+-Padrão: Nenhum.
+
+Observações:
+- contatos_cliente precisa ser criada antes de clientes caso a chave estrangeira seja mantida.
+- A estrutura enviada cria uma dependência circular caso veiculos também passe a referenciar clientes. A solução recomendada é manter cliente_id somente em veiculos.
+
+------------------------------------------------------------
+contatos_cliente.sql
+------------------------------------------------------------
+
+-id: Identificador único do contato.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-contato_cliente: Endereço de e-mail do cliente.
+-Tipo: VARCHAR(100)
+-Permite NULL: Não.
+-Chaves: Nenhuma.
+-Único: Sim, UNIQUE.
+-Padrão: Nenhum.
+-Correção: Recomenda-se renomear para email_cliente, pois o conteúdo inserido é um endereço de e-mail.
+
+-telefone_cliente: Telefone do cliente.
+-Tipo: VARCHAR(100)
+-Permite NULL: Não.
+-Chaves: Nenhuma.
+-Único: Sim, UNIQUE.
+-Padrão: Nenhum.
+-Correção: VARCHAR(20) normalmente é suficiente para telefone com DDD e pontuação. Os INSERTs possuem telefones repetidos, o que viola UNIQUE. Um dos telefones também contém letras ('(41)99264-7images') e precisa ser corrigido.
+
+------------------------------------------------------------
+modelos.sql
+------------------------------------------------------------
+
+-id: Identificador único do modelo cadastrado.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-fabricante: Nome da fabricante do veículo.
+-Tipo: VARCHAR(50)
+-Permite NULL: Não.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: Nenhum.
+
+-modelo: Nome do modelo do veículo.
+-Tipo: VARCHAR(50)
+-Permite NULL: Não.
+-Chaves: Nenhuma.
+-Único: Sim, UNIQUE.
+-Padrão: Nenhum.
+
+Observações:
+- A coluna modelo possui UNIQUE porque é referenciada pela chave estrangeira de veiculos no SQL enviado.
+- É mais recomendado relacionar veiculos a modelos por meio de modelo_id INT, referenciando modelos(id), em vez de utilizar o nome textual do modelo como chave.
+
+------------------------------------------------------------
+veiculos.sql
+------------------------------------------------------------
+
+-id: Identificador único do veículo.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-modelo_carro_cliente: Modelo do veículo do cliente.
+-Tipo: VARCHAR(100)
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia modelos(modelo).
+-Único: Não.
+-Padrão: Nenhum.
+-Correção: O campo referenciado modelos.modelo é VARCHAR(50), enquanto este campo é VARCHAR(100). Recomenda-se substituir por modelo_id INT, referenciando modelos(id).
+
+-ano: Ano de fabricação do veículo.
+-Tipo: YEAR
+-Permite NULL: Não.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: Nenhum.
+
+-cor: Cor do veículo.
+-Tipo: VARCHAR(30)
+-Permite NULL: Sim.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: NULL.
+
+-placa: Placa de identificação do veículo.
+-Tipo: VARCHAR(8)
+-Permite NULL: Não.
+-Chaves: Nenhuma.
+-Único: Sim, UNIQUE.
+-Padrão: Nenhum.
+
+Observações:
+- O INSERT enviado informa cliente_id, mas essa coluna não existe na definição da tabela. Além disso, a lista de colunas contém cinco campos, enquanto cada linha apresentada possui quatro valores.
+- Há modelos nos INSERTs que não aparecem na tabela modelos, como SW4, City, Chevette, Gol, Ka, Creta, CLA e Fusca. Eles precisam ser cadastrados ou corrigidos.
+- Verifique o tamanho da coluna placa conforme o formato que será armazenado.
+
 ============================================================
--clientes.sql:
-    -id: identificador exclusivo.
-        -Tipo: INT
-        -Pemite NULL: não 
-        -Chaves: PK
-        -Único: sim(pk)
-        -Padrão: --
-    -nome_cliente: armazena o nome do cliente.
-        -Tipo: VARCHAR
-        -Pemite NULL: não 
-        -Chaves: --
-        -Único: não
-        -Padrão: --
-------------------------------------------------------------
--contatos_cliente.sql:
-    -id: identificador exclusivo.
-        -Tipo: INT
-        -Pemite NULL: não 
-        -Chaves: PK
-        -Único: sim(pk)
-        -Padrão: --
-    -contato_cliente: armazena o email do cliente
-        -Tipo: VARCHAR
-        -Pemite NULL: não 
-        -Chaves: --
-        -Único: não
-        -Padrão: -- 
-    -cliente_id: armazena o id do cliente
-        -Tipo: VARCHAR
-        -Pemite NULL: não 
-        -Chaves: FK(clientes.sql->id)
-        -Único: não
-        -Padrão: -- 
-------------------------------------------------------------
--modelos.sql:
-    -id: identificador exclusivo.
-        -Tipo: INT
-        -Pemite NULL: não 
-        -Chaves: PK
-        -Único: sim(pk)
-        -Padrão: --
-    -fabricante: indica qual o fabricante de cada modelo
-        -Tipo: VARCHAR
-        -Pemite NULL: não 
-        -Chaves: --
-        -Padrão: --
-    -modelo: indica qual o modelo de cada veiculo
-        -Tipo: VARCHAR
-        -Pemite NULL: não 
-        -Chaves: --
-        -Único: não
-        -Padrão: --
-------------------------------------------------------------
--modelos.sql:
-    -id: identificador exclusivo.
-        -Tipo: INT
-        -Pemite NULL: não 
-        -Chaves: PK
-        -Único: sim(pk)
-        -Padrão: --
-    -fabricante: indica qual o fabricante de cada modelo
-        -Tipo: VARCHAR
-        -Pemite NULL: não 
-        -Chaves: --
-        -Padrão: --
-    -modelo: indica qual o modelo de cada veiculo
-        -Tipo: VARCHAR
-        -Pemite NULL: não 
-        -Chaves: --
-        -Único: sim
-        -Padrão: --
-------------------------------------------------------------
--veiculos.sql:
-    -id: identificador exclusivo.
-        -Tipo: INT
-        -Pemite NULL: não 
-        -Chaves: PK
-        -Único: sim(pk)
-        -Padrão: --
-    -cliente_id: armazena o id do cliente
-        -Tipo: INT
-        -Pemite NULL: não 
-        -Chaves: FK(clientes.sql->id)
-        -Único: não
-        -Padrão: -- 
-    -modelo_carro_cliente: indica o modelo do carro pertencente ao clinete.
-        -Tipo: VARCHAR
-        -Pemite NULL: não 
-        -Chaves: FK(modelos.sql->modelo)
-        -Único: sim(fk)
-        -Padrão: --
-    -cor: indica a cor do veículo.
-        -Tipo: VARCHAR
-        -Pemite NULL: sim 
-        -Chaves: --
-        -Único: não
-        -Padrão: --
-    -ANO: indica o ano de lançamento do veículo.
-        -Tipo: YEAR
-        -Pemite NULL: não 
-        -Chaves: --
-        -Único: não
-        -Padrão: --
+EDUARDO
 ============================================================
-                           EDUARDO
-============================================================
--orcamentos.sql: 
-    -id: identificador exclusivo.
-        -Tipo: INT
-        -Pemite NULL: não 
-        -Chaves: PK
-        -Único: sim(pk)
-        -Padrão: --
-    -id_cliente: armazena o id do cliente
-        -Tipo: INT
-        -Pemite NULL: não 
-        -Chaves: FK(clientes.sql->id)
-        -Único: não
-        -Padrão: -- 
-    -id_veiculos: armazena o id do veiculo do cliente
-        -Tipo: INT
-        -Pemite NULL: não 
-        -Chaves: FK(veiculos.sql->id)
-        -Único: não
-        -Padrão: -- 
-    -id_pecas_utilizadas: armazena o id das peças utilizadas
-        -Tipo: INT
-        -Pemite NULL: não 
-        -Chaves: FK(pecas_utilizadas.sql->id)
-        -Único: não
-        -Padrão: -- 
-    -a_pagar: armazena o id das peças utilizadas
-        -Tipo: INT
-        -Pemite NULL: não 
-        -Chaves: FK(pecas_utilizadas.sql->id)
-        -Único: não
-        -Padrão: -- 
+orcamentos.sql
 ------------------------------------------------------------
--aprovacoes.sql: 
-    -id: identificador exclusivo.
-        -Tipo: INT
-        -Pemite NULL: não 
-        -Chaves: PK
-        -Único: sim(pk)
-        -Padrão: -- 
-    -id_orcamento: identificador exclusivo.
-        -Tipo: INT
-        -Pemite NULL: não 
-        -Chaves: --
-        -Único: não
-        -Padrão: --
-        
+
+-id: Identificador único do orçamento.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-id_cliente: Identificador do cliente relacionado ao orçamento.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia clientes(id).
+-Único: Não.
+-Padrão: Nenhum.
+
+-id_veiculos: Identificador do veículo relacionado ao orçamento.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia veiculos(id).
+-Único: Não.
+-Padrão: Nenhum.
+-Correção: Recomenda-se o nome id_veiculo, no singular, pois o campo guarda um único identificador.
+
+-id_pecas_utilizadas: Identificador do registro de peça utilizada no orçamento.
+-Tipo: INT
+-Permite NULL: Sim.
+-Chaves: FOREIGN KEY, referencia pecas_utilizadas(id).
+-Único: Não.
+-Padrão: NULL.
+-Correção: Essa estrutura permite relacionar somente um registro de peça utilizada a cada orçamento. Caso um orçamento possua várias peças, recomenda-se uma tabela intermediária de itens do orçamento.
+
+-a_pagar: Valor total a pagar pelo orçamento.
+-Tipo: DECIMAL(10,2)
+-Permite NULL: Não.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: Nenhum.
+
+------------------------------------------------------------
+aprovacoes.sql
+------------------------------------------------------------
+
+-id: Identificador único da aprovação.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-id_orcamento: Identificador do orçamento avaliado.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia orcamentos(id).
+-Único: Não.
+-Padrão: Nenhum.
+-Correção: Se cada orçamento puder possuir somente uma aprovação, adicionar UNIQUE neste campo.
+
+-status: Situação da aprovação do orçamento.
+-Tipo: ENUM('Aprovado', 'Reprovado', 'Em Andamento')
+-Permite NULL: Sim.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: NULL.
+-Correção: Recomenda-se NOT NULL caso toda aprovação deva possuir uma situação.
+
+------------------------------------------------------------
+garantias.sql
+------------------------------------------------------------
+
+-id: Identificador único da garantia.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-id_pecas: Identificador da peça utilizada relacionada à garantia.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia pecas_utilizadas(id).
+-Único: Não.
+-Padrão: Nenhum.
+-Correção: Recomenda-se renomear para id_peca_utilizada. Se cada utilização possuir apenas uma garantia, adicionar UNIQUE.
+
+-tempo_garantia: Faixa de duração da garantia.
+-Tipo: ENUM('3 a 6 meses', '6 meses a 1 ano', '2 a 5 anos')
+-Permite NULL: Não.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: Nenhum.
+-Correção: As faixas se sobrepõem em seis meses e deixam uma lacuna entre um e dois anos. Recomenda-se rever as opções ou armazenar a duração em meses usando um campo numérico.
+
+------------------------------------------------------------
+pagamentos.sql
+------------------------------------------------------------
+
+-id: Identificador único do pagamento.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-id_cliente: Identificador do cliente relacionado ao pagamento.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia clientes(id).
+-Único: Não.
+-Padrão: Nenhum.
+
+-valor: Valor monetário do pagamento.
+-Tipo: DECIMAL(10,2)
+-Permite NULL: Não.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: Nenhum.
+
+-pagamento: Situação do pagamento.
+-Tipo: ENUM('Pago', 'Aguardando', 'Cancelado')
+-Permite NULL: Sim.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: NULL.
+-Correção: Recomenda-se NOT NULL. Caso cada pagamento pertença a um orçamento específico, recomenda-se incluir id_orcamento como chave estrangeira.
+
+------------------------------------------------------------
+pecas.sql
+------------------------------------------------------------
+
+-id: Identificador único da peça.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-nome: Nome da peça.
+-Tipo: VARCHAR(100)
+-Permite NULL: Sim.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: NULL.
+-Correção: Recomenda-se NOT NULL.
+
+-preco_custo: Preço de custo da peça.
+-Tipo: DECIMAL(10,2)
+-Permite NULL: Sim.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: NULL.
+-Correção: Recomenda-se NOT NULL.
+
+-quantidade: Quantidade registrada da peça.
+-Tipo: INT
+-Permite NULL: Sim.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: NULL.
+-Correção: Recomenda-se NOT NULL e validação para impedir quantidades negativas. A existência de quantidade_atual em estoque_pecas pode duplicar essa informação.
+
+-descricao: Descrição da peça.
+-Tipo: TEXT
+-Permite NULL: Sim.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: NULL.
+
+------------------------------------------------------------
+pecas_utilizadas.sql
+------------------------------------------------------------
+
+-id: Identificador único do registro de utilização da peça.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-id_nome_pecas: Identificador da peça cadastrada.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia pecas(id).
+-Único: Não.
+-Padrão: Nenhum.
+-Correção: Recomenda-se renomear para id_peca.
+
+-valor: Valor monetário associado à peça utilizada.
+-Tipo: DECIMAL(10,2)
+-Permite NULL: Não.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: Nenhum.
+-Observação: Deve ficar definido se representa o preço unitário ou o valor total utilizado.
+
+-quantidade: Quantidade de peças utilizadas.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: Nenhum.
+-Correção: Recomenda-se validar para que seja maior que zero.
+
+-especificacao: Descrição ou condição da peça utilizada.
+-Tipo: TEXT
+-Permite NULL: Não.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: Nenhum.
+
+============================================================
+JOSE
+============================================================
+especialidades.sql
+------------------------------------------------------------
+
+-id: Identificador único da especialidade.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-especialidade: Nome da especialidade profissional.
+-Tipo: VARCHAR(110)
+-Permite NULL: Não.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: Nenhum.
+-Correção: Recomenda-se UNIQUE para impedir o cadastro duplicado de uma mesma especialidade.
+
+-descricao: Descrição das atividades e conhecimentos da especialidade.
+-Tipo: TEXT
+-Permite NULL: Sim.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: NULL.
+
+------------------------------------------------------------
+funcionarios.sql
+------------------------------------------------------------
+
+-id: Identificador único do funcionário.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-funcionario_nome: Nome do funcionário.
+-Tipo: VARCHAR(167)
+-Permite NULL: Não.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: Nenhum.
+-Observação: VARCHAR(167) é válido, mas um limite menor, como VARCHAR(100), provavelmente atende aos nomes utilizados.
+
+-especialidade_id: Identificador da especialidade do funcionário.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia especialidades(id).
+-Único: Não.
+-Padrão: Nenhum.
+
+-cargo: Cargo ocupado pelo funcionário.
+-Tipo: VARCHAR(120), conforme o ALTER TABLE comentado.
+-Permite NULL: Não, conforme o ALTER TABLE comentado.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: Nenhum.
+-Correção: A coluna não aparece no CREATE TABLE, mas é informada nos INSERTs. Deve ser adicionada antes dos INSERTs.
+
+-ativo: Indica se o funcionário está ativo.
+-Tipo: BOOLEAN
+-Permite NULL: Sim, conforme DEFAULT 1 sem NOT NULL.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: 1.
+-Correção: A coluna não aparece no CREATE TABLE, mas é informada nos INSERTs. Deve ser adicionada antes dos INSERTs.
+
+Observações:
+- A alteração comentada deve utilizar a sintaxe:
+  ALTER TABLE funcionarios
+  ADD cargo VARCHAR(120) NOT NULL,
+  ADD ativo BOOLEAN DEFAULT 1;
+- A tabela possui especialidade_id e também existe funcionario_especialidade. Deve-se escolher entre manter uma única especialidade por funcionário ou utilizar a tabela associativa para permitir várias especialidades.
+
+------------------------------------------------------------
+funcionario_especialidade.sql
+------------------------------------------------------------
+
+-funcionario_id: Identificador do funcionário relacionado.
+-Tipo: INT
+-Permite NULL: Sim.
+-Chaves: FOREIGN KEY, referencia funcionarios(id).
+-Único: Não.
+-Padrão: NULL.
+-Correção: Recomenda-se NOT NULL.
+
+-especialidade_id: Identificador da especialidade relacionada.
+-Tipo: INT
+-Permite NULL: Sim.
+-Chaves: FOREIGN KEY, referencia especialidades(id).
+-Único: Não.
+-Padrão: NULL.
+-Correção: Recomenda-se NOT NULL.
+
+Observações:
+- A tabela representa uma relação muitos-para-muitos entre funcionários e especialidades.
+- Recomenda-se PRIMARY KEY composta por (funcionario_id, especialidade_id), impedindo a repetição da mesma associação.
+- Se esta tabela for utilizada, especialidade_id deve ser removido de funcionarios para evitar duplicidade de modelagem.
+
+------------------------------------------------------------
+ordens_servico.sql
+------------------------------------------------------------
+
+-id: Identificador único da ordem de serviço.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-veiculo_id: Identificador do veículo atendido.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia veiculos(id).
+-Único: Não.
+-Padrão: Nenhum.
+
+-status_id: Identificador do estado atual da ordem de serviço.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia status_ordem(id).
+-Único: Não.
+-Padrão: Nenhum.
+
+-funcionario_id: Identificador do funcionário responsável pela ordem.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia funcionarios(id).
+-Único: Não.
+-Padrão: Nenhum.
+
+-data_abertura: Data e horário de abertura da ordem.
+-Tipo: DATETIME
+-Permite NULL: Sim.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: NULL.
+-Correção: Recomenda-se NOT NULL, pois toda ordem deve possuir data de abertura.
+
+-data_fechamento: Data e horário de fechamento da ordem.
+-Tipo: DATETIME
+-Permite NULL: Sim.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: NULL.
+
+Observações:
+- status_ordem precisa ser criada antes de ordens_servico.
+- Os IDs de veículos e funcionários informados nos INSERTs precisam existir previamente.
+- funcionario_id identifica o responsável geral pela ordem; itens_servico_ordem também identifica quem executou cada serviço. É necessário definir a função de cada relação.
+
+------------------------------------------------------------
+status_ordem.sql
+------------------------------------------------------------
+
+-id: Identificador único do estado da ordem.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-estado: Nome do estado da ordem de serviço.
+-Tipo: VARCHAR(50)
+-Permite NULL: Não.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: Nenhum.
+-Correção: Recomenda-se UNIQUE para impedir estados duplicados.
+
+------------------------------------------------------------
+diagnosticos.sql
+------------------------------------------------------------
+
+-id: Identificador único do diagnóstico.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-id_ordem: Identificador da ordem de serviço relacionada.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia ordens_servico(id).
+-Único: Não.
+-Padrão: Nenhum.
+
+-descricao: Descrição do diagnóstico realizado.
+-Tipo: TEXT
+-Permite NULL: Sim.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: NULL.
+-Correção: Recomenda-se NOT NULL se todo diagnóstico precisar de uma descrição.
+
+-data_diagnostico: Data em que o diagnóstico foi realizado.
+-Tipo: DATE
+-Permite NULL: Sim.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: NULL.
+-Correção: Recomenda-se NOT NULL se a data for obrigatória.
+
+------------------------------------------------------------
+historico_status.sql
+------------------------------------------------------------
+
+-id: Identificador único do registro do histórico.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-id_ordem: Identificador da ordem de serviço.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia ordens_servico(id).
+-Único: Não.
+-Padrão: Nenhum.
+
+-id_status: Identificador do estado registrado.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia status_ordem(id).
+-Único: Não.
+-Padrão: Nenhum.
+
+-data_hora: Data e horário em que o estado foi registrado.
+-Tipo: DATETIME
+-Permite NULL: Sim.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: NULL.
+-Correção: Recomenda-se NOT NULL e DEFAULT CURRENT_TIMESTAMP para registrar automaticamente o momento da inserção.
+
+-observacao: Observação sobre a mudança de estado.
+-Tipo: TEXT
+-Permite NULL: Sim.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: NULL.
+
+------------------------------------------------------------
+itens_servico_ordem.sql
+------------------------------------------------------------
+
+-id: Identificador único do item de serviço da ordem.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-id_ordem: Identificador da ordem de serviço.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia ordens_servico(id).
+-Único: Não.
+-Padrão: Nenhum.
+
+-id_servico: Identificador do serviço executado.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia servicos(id).
+-Único: Não.
+-Padrão: Nenhum.
+
+-id_funcionario: Identificador do funcionário que executou o serviço.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia funcionarios(id).
+-Único: Não.
+-Padrão: Nenhum.
+
+-tempo: Tempo utilizado na execução do serviço.
+-Tipo: DECIMAL(6,2)
+-Permite NULL: Sim.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: NULL.
+-Observação: É necessário definir a unidade utilizada, por exemplo, horas em formato decimal.
+
+-valor_cobrado: Valor cobrado pelo serviço executado.
+-Tipo: DECIMAL(10,2)
+-Permite NULL: Sim.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: NULL.
+-Correção: Recomenda-se NOT NULL se todo serviço executado possuir valor cobrado.
+
+------------------------------------------------------------
+servicos.sql
+------------------------------------------------------------
+
+-id: Identificador único do serviço.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-nome_servico: Nome do serviço oferecido.
+-Tipo: VARCHAR(100)
+-Permite NULL: Não.
+-Chaves: Nenhuma.
+-Único: Sim, UNIQUE.
+-Padrão: Nenhum.
+
+-descricao: Descrição do serviço.
+-Tipo: TEXT
+-Permite NULL: Sim.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: NULL.
+
+-hora_inicio: Horário previsto de início do serviço.
+-Tipo: TIME
+-Permite NULL: Não.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: Nenhum.
+
+-tempo_estimado: Duração estimada do serviço.
+-Tipo: TIME
+-Permite NULL: Não.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: Nenhum.
+
+-entrega: Horário calculado de término do serviço.
+-Tipo: TIME GENERATED ALWAYS AS (ADDTIME(hora_inicio, tempo_estimado)) STORED
+-Permite NULL: Depende do resultado da expressão.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: Calculado automaticamente pelo banco.
+-Observação: A coluna é gerada e não deve ser informada manualmente nos INSERTs.
+
+-valor: Preço do serviço.
+-Tipo: DECIMAL(10,2)
+-Permite NULL: Não.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: Nenhum.
+
+Observações:
+- Se hora_inicio representar um agendamento específico, e não um horário fixo do serviço, esses campos podem pertencer a uma tabela de agendamentos.
+- entrega representa o horário previsto de término, calculado a partir do início e da duração.
+
+============================================================
+SEBASTIAN
+============================================================
+fornecedores.sql
+------------------------------------------------------------
+
+-id_fornecedor: Identificador único do fornecedor.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-nome: Nome do fornecedor.
+-Tipo: VARCHAR(100)
+-Permite NULL: Não.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: Nenhum.
+
+-cnpj: Cadastro Nacional da Pessoa Jurídica do fornecedor.
+-Tipo: VARCHAR(18)
+-Permite NULL: Não.
+-Chaves: Nenhuma.
+-Único: Sim, UNIQUE.
+-Padrão: Nenhum.
+
+-telefone: Telefone do fornecedor.
+-Tipo: VARCHAR(20)
+-Permite NULL: Sim.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: NULL.
+
+-email: E-mail do fornecedor.
+-Tipo: VARCHAR(100)
+-Permite NULL: Sim.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: NULL.
+
+Observações:
+- A definição e os INSERTs desta tabela foram enviados duas vezes. Deve-se manter somente uma execução dos INSERTs, pois cnpj possui UNIQUE e os mesmos CNPJs não podem ser inseridos novamente.
+
+------------------------------------------------------------
+compras_pecas.sql
+------------------------------------------------------------
+
+-id_compra: Identificador único da compra.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-id_fornecedor: Identificador do fornecedor responsável pela venda.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia fornecedores(id_fornecedor).
+-Único: Não.
+-Padrão: Nenhum.
+
+-data_compra: Data em que a compra foi realizada.
+-Tipo: DATE
+-Permite NULL: Não.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: Nenhum.
+
+-valor_total: Valor total da compra.
+-Tipo: DECIMAL(10,2)
+-Permite NULL: Não.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: 0.
+
+Observações:
+- Há um ponto e vírgula após o quinto registro do INSERT, encerrando o comando antes dos registros seguintes. Deve ser utilizada uma vírgula nesse ponto e deixar o ponto e vírgula somente após o último registro.
+- A tabela não informa quais peças foram compradas nem suas quantidades. Recomenda-se criar itens_compra com id_compra, id_peca, quantidade e valor_unitario.
+
+------------------------------------------------------------
+estoque_pecas.sql
+------------------------------------------------------------
+
+-id_estoque: Identificador único do registro de estoque.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-id_peca: Identificador da peça armazenada.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia pecas(id).
+-Único: Sim, UNIQUE.
+-Padrão: Nenhum.
+
+-quantidade_atual: Quantidade disponível da peça.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: 0.
+
+-estoque_minimo: Quantidade mínima desejada para a peça.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: 0.
+
+Observações:
+- UNIQUE em id_peca garante um único registro de estoque para cada peça.
+- Recomenda-se impedir quantidades negativas.
+- Os INSERTs utilizam IDs de peças de 1 a 25, mas a definição de pecas enviada contém somente sete registros. Se não houver outros registros cadastrados, as referências restantes não existirão.
+- pecas também possui uma coluna quantidade. Deve-se definir qual tabela será a fonte oficial do saldo.
+
+------------------------------------------------------------
+movimentacoes_pecas.sql
+------------------------------------------------------------
+
+-id_movimentacao: Identificador único da movimentação.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-id_peca: Identificador da peça movimentada.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia pecas(id).
+-Único: Não.
+-Padrão: Nenhum.
+
+-id_uso: Identificador do registro de peça utilizada relacionado à movimentação.
+-Tipo: INT
+-Permite NULL: Sim.
+-Chaves: FOREIGN KEY, referencia pecas_utilizadas(id).
+-Único: Sim, UNIQUE.
+-Padrão: NULL.
+
+-tipo: Tipo da movimentação realizada.
+-Tipo: VARCHAR(20)
+-Permite NULL: Não.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: Nenhum.
+-Correção: Se os únicos tipos forem ENTRADA e SAIDA, recomenda-se ENUM('ENTRADA', 'SAIDA') para restringir os valores.
+
+-quantidade: Quantidade de peças movimentadas.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: Nenhum.
+-Correção: Recomenda-se validar para que seja maior que zero.
+
+-data_hora: Data e horário da movimentação.
+-Tipo: DATETIME
+-Permite NULL: Não.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: CURRENT_TIMESTAMP.
+
+-origem: Origem da movimentação, como a compra que gerou a entrada.
+-Tipo: VARCHAR(100)
+-Permite NULL: Sim.
+-Chaves: Nenhuma.
+-Único: Não.
+-Padrão: NULL.
+-Correção: Para relacionar uma entrada diretamente a uma compra, recomenda-se adicionar id_compra como FOREIGN KEY para compras_pecas(id_compra), em vez de armazenar somente um texto como 'Compra 1'.
+
+============================================================
+OBSERVAÇÕES GERAIS
+============================================================
+
+1. Ordem de criação das tabelas:
+As tabelas referenciadas por FOREIGN KEY precisam existir antes das tabelas que as 
+referenciam. Exemplos: clientes depende de contatos_cliente; ordens_servico depende 
+de status_ordem; compras_pecas depende de fornecedores.
+
+2. Integridade dos INSERTs:
+Todo valor inserido em uma coluna FOREIGN KEY precisa existir na tabela referenciada.
+Os IDs devem ser conferidos antes da execução.
+
+3. Chaves estrangeiras:
+Uma FOREIGN KEY não torna automaticamente a coluna UNIQUE. Se vários registros puderem 
+apontar para o mesmo registro relacionado, a coluna não deve receber UNIQUE.
+
+4. Campos monetários:
+DECIMAL(10,2) é apropriado para valores financeiros. Evite FLOAT ou DOUBLE para 
+representar dinheiro.
+
+5. NULL:
+Quando uma coluna não possui NOT NULL, ela permite NULL. DEFAULT NULL é o comportamento
+implícito em muitos casos, mas não precisa ser escrito no CREATE TABLE.
+
+6. Escopo:
+Este dicionário descreve os comandos SQL enviados na conversa. Não foram recebidas
+definições completas de todas as pastas inicialmente mencionadas; portanto, somente
+as tabelas presentes nos textos enviados foram documentadas.
