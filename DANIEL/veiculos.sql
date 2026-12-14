@@ -8,7 +8,7 @@ CREATE TABLE IF NOT EXISTS veiculos (
  FOREIGN KEY (modelo_carro_cliente) REFERENCES modelos(modelo)
 );
 
-INSERT INTO veiculos (cliente_id, modelo_carro_cliente, placa, ano, cor)
+INSERT INTO veiculos (modelo_carro_cliente, placa, ano, cor)
 VALUES
  ('Corolla', 'ABC1A23', 2022, 'Prata'),
  ('Civic', 'DEF2B34', 2023, 'Preto'),
