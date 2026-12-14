@@ -5,7 +5,7 @@ CREATE TABLE IF NOT EXISTS compras_pecas (
     id_fornecedor INT NOT NULL,
     data_compra DATE NOT NULL,
     valor_total DECIMAL(10,2) NOT NULL DEFAULT 0,
-    FOREIGN KEY (id_fornecedor) REFERENCES fornecedores(id_fornecedor)
+    FOREIGN KEY (id_fornecedor) REFERENCES fornecedores(id)
 );
 
 INSERT INTO compras_pecas (id_fornecedor, data_compra, valor_total) VALUES
