@@ -3,8 +3,8 @@ CREATE TABLE IF NOT EXISTS clientes (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome_cliente VARCHAR(50) NOT NULL,
     veiculo_id INT NOT NULL ,
-    conatato_id INT NOT NULL
-    FOREIGN KEY (veiculo_id) REFERENCES veiculos(id)
+    contato_id INT NOT NULL,
+    FOREIGN KEY (veiculo_id) REFERENCES veiculos(id),
     FOREIGN KEY (contato_id) REFERENCES contatos_cliente(id)
 );
 
