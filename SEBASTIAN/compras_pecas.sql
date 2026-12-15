@@ -1,7 +1,7 @@
 -- Sebastian --
 
 CREATE TABLE IF NOT EXISTS compras_pecas (
-    id_compra INT AUTO_INCREMENT PRIMARY KEY,
+    id INT AUTO_INCREMENT PRIMARY KEY,
     id_fornecedor INT NOT NULL,
     data_compra DATE NOT NULL,
     valor_total DECIMAL(10,2) NOT NULL DEFAULT 0,
