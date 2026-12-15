@@ -156,8 +156,7 @@ CREATE TABLE IF NOT EXISTS itens_servico_ordem (
 ------------------------------------------------------------------
 ------------------------------------------------------------------
 --INSERIR DADOS: 
-aaaaaaaaaaaaaaaaaaa
-nbbbbbbbbbbbbbbbb
+
 
 
 
@@ -165,4 +164,3 @@ nbbbbbbbbbbbbbbbb
 ------------------------------------------------------------------
 ------------------------------------------------------------------
 --ALTERAR DADOS:
-aaaaaaaaaaaaadwdwd
