@@ -25,7 +25,6 @@ clientes.sql
 -Chaves: FOREIGN KEY, referencia veiculos(id).
 -Único: Não.
 -Padrão: --
--Correção: A relação deve ser revista. Para permitir que um cliente possua vários veículos, recomenda-se retirar veiculo_id de clientes e criar cliente_id em veiculos, referenciando clientes(id).
 
 -contato_id: Identificador do contato do cliente.
 -Tipo: INT
@@ -33,11 +32,6 @@ clientes.sql
 -Chaves: FOREIGN KEY, referencia contatos_cliente(id).
 -Único: Não.
 -Padrão: --
-
-Observações:
-- contatos_cliente precisa ser criada antes de clientes caso a chave estrangeira seja mantida.
-- A estrutura enviada cria uma dependência circular caso veiculos também passe a referenciar clientes. A solução recomendada é manter cliente_id somente em veiculos.
-
 ------------------------------------------------------------
 contatos_cliente.sql
 ------------------------------------------------------------
@@ -55,7 +49,6 @@ contatos_cliente.sql
 -Chaves: --
 -Único: Sim, UNIQUE.
 -Padrão: --
--Correção: Recomenda-se renomear para email_cliente, pois o conteúdo inserido é um endereço de e-mail.
 
 -telefone_cliente: Telefone do cliente.
 -Tipo: VARCHAR(100)
@@ -63,7 +56,6 @@ contatos_cliente.sql
 -Chaves: --
 -Único: Sim, UNIQUE.
 -Padrão: --
--Correção: VARCHAR(20) normalmente é suficiente para telefone com DDD e pontuação. Os INSERTs possuem telefones repetidos, o que viola UNIQUE. Um dos telefones também contém letras ('(41)99264-7images') e precisa ser corrigido.
 
 ------------------------------------------------------------
 modelos.sql
@@ -89,11 +81,6 @@ modelos.sql
 -Chaves: --
 -Único: Sim, UNIQUE.
 -Padrão: --
-
-Observações:
-- A coluna modelo possui UNIQUE porque é referenciada pela chave estrangeira de veiculos no SQL enviado.
-- É mais recomendado relacionar veiculos a modelos por meio de modelo_id INT, referenciando modelos(id), em vez de utilizar o nome textual do modelo como chave.
-
 ------------------------------------------------------------
 veiculos.sql
 ------------------------------------------------------------
@@ -111,7 +98,6 @@ veiculos.sql
 -Chaves: FOREIGN KEY, referencia modelos(modelo).
 -Único: Não.
 -Padrão: --
--Correção: O campo referenciado modelos.modelo é VARCHAR(50), enquanto este campo é VARCHAR(100). Recomenda-se substituir por modelo_id INT, referenciando modelos(id).
 
 -ano: Ano de fabricação do veículo.
 -Tipo: YEAR
@@ -133,12 +119,6 @@ veiculos.sql
 -Chaves: --
 -Único: Sim, UNIQUE.
 -Padrão: --
-
-Observações:
-- O INSERT enviado informa cliente_id, mas essa coluna não existe na definição da tabela. Além disso, a lista de colunas contém cinco campos, enquanto cada linha apresentada possui quatro valores.
-- Há modelos nos INSERTs que não aparecem na tabela modelos, como SW4, City, Chevette, Gol, Ka, Creta, CLA e Fusca. Eles precisam ser cadastrados ou corrigidos.
-- Verifique o tamanho da coluna placa conforme o formato que será armazenado.
-
 ============================================================
 EDUARDO
 ============================================================
@@ -165,7 +145,6 @@ orcamentos.sql
 -Chaves: FOREIGN KEY, referencia veiculos(id).
 -Único: Não.
 -Padrão: --
--Correção: Recomenda-se o nome id_veiculo, no singular, pois o campo guarda um único identificador.
 
 -id_pecas_utilizadas: Identificador do registro de peça utilizada no orçamento.
 -Tipo: INT
@@ -173,7 +152,6 @@ orcamentos.sql
 -Chaves: FOREIGN KEY, referencia pecas_utilizadas(id).
 -Único: Não.
 -Padrão: NULL.
--Correção: Essa estrutura permite relacionar somente um registro de peça utilizada a cada orçamento. Caso um orçamento possua várias peças, recomenda-se uma tabela intermediária de itens do orçamento.
 
 -a_pagar: Valor total a pagar pelo orçamento.
 -Tipo: DECIMAL(10,2)
@@ -199,7 +177,6 @@ aprovacoes.sql
 -Chaves: FOREIGN KEY, referencia orcamentos(id).
 -Único: Não.
 -Padrão: --
--Correção: Se cada orçamento puder possuir somente uma aprovação, adicionar UNIQUE neste campo.
 
 -status: Situação da aprovação do orçamento.
 -Tipo: ENUM('Aprovado', 'Reprovado', 'Em Andamento')
@@ -207,7 +184,6 @@ aprovacoes.sql
 -Chaves: --
 -Único: Não.
 -Padrão: NULL.
--Correção: Recomenda-se NOT NULL caso toda aprovação deva possuir uma situação.
 
 ------------------------------------------------------------
 garantias.sql
@@ -226,7 +202,6 @@ garantias.sql
 -Chaves: FOREIGN KEY, referencia pecas_utilizadas(id).
 -Único: Não.
 -Padrão: --
--Correção: Recomenda-se renomear para id_peca_utilizada. Se cada utilização possuir apenas uma garantia, adicionar UNIQUE.
 
 -tempo_garantia: Faixa de duração da garantia.
 -Tipo: ENUM('3 a 6 meses', '6 meses a 1 ano', '2 a 5 anos')
@@ -234,7 +209,6 @@ garantias.sql
 -Chaves: --
 -Único: Não.
 -Padrão: --
--Correção: As faixas se sobrepõem em seis meses e deixam uma lacuna entre um e dois anos. Recomenda-se rever as opções ou armazenar a duração em meses usando um campo numérico.
 
 ------------------------------------------------------------
 pagamentos.sql
@@ -267,7 +241,6 @@ pagamentos.sql
 -Chaves: --
 -Único: Não.
 -Padrão: NULL.
--Correção: Recomenda-se NOT NULL. Caso cada pagamento pertença a um orçamento específico, recomenda-se incluir id_orcamento como chave estrangeira.
 
 ------------------------------------------------------------
 pecas.sql
@@ -286,7 +259,6 @@ pecas.sql
 -Chaves: --
 -Único: Não.
 -Padrão: NULL.
--Correção: Recomenda-se NOT NULL.
 
 -preco_custo: Preço de custo da peça.
 -Tipo: DECIMAL(10,2)
@@ -294,7 +266,6 @@ pecas.sql
 -Chaves: --
 -Único: Não.
 -Padrão: NULL.
--Correção: Recomenda-se NOT NULL.
 
 -quantidade: Quantidade registrada da peça.
 -Tipo: INT
@@ -302,7 +273,6 @@ pecas.sql
 -Chaves: --
 -Único: Não.
 -Padrão: NULL.
--Correção: Recomenda-se NOT NULL e validação para impedir quantidades negativas. A existência de quantidade_atual em estoque_pecas pode duplicar essa informação.
 
 -descricao: Descrição da peça.
 -Tipo: TEXT
@@ -328,7 +298,6 @@ pecas_utilizadas.sql
 -Chaves: FOREIGN KEY, referencia pecas(id).
 -Único: Não.
 -Padrão: --
--Correção: Recomenda-se renomear para id_peca.
 
 -valor: Valor monetário associado à peça utilizada.
 -Tipo: DECIMAL(10,2)
@@ -336,7 +305,6 @@ pecas_utilizadas.sql
 -Chaves: --
 -Único: Não.
 -Padrão: --
--Observação: Deve ficar definido se representa o preço unitário ou o valor total utilizado.
 
 -quantidade: Quantidade de peças utilizadas.
 -Tipo: INT
@@ -344,7 +312,6 @@ pecas_utilizadas.sql
 -Chaves: --
 -Único: Não.
 -Padrão: --
--Correção: Recomenda-se validar para que seja maior que zero.
 
 -especificacao: Descrição ou condição da peça utilizada.
 -Tipo: TEXT
@@ -372,7 +339,6 @@ especialidades.sql
 -Chaves: --
 -Único: Não.
 -Padrão: --
--Correção: Recomenda-se UNIQUE para impedir o cadastro duplicado de uma mesma especialidade.
 
 -descricao: Descrição das atividades e conhecimentos da especialidade.
 -Tipo: TEXT
@@ -398,7 +364,6 @@ funcionarios.sql
 -Chaves: --
 -Único: Não.
 -Padrão: --
--Observação: VARCHAR(167) é válido, mas um limite menor, como VARCHAR(100), provavelmente atende aos nomes utilizados.
 
 -especialidade_id: Identificador da especialidade do funcionário.
 -Tipo: INT
@@ -413,7 +378,6 @@ funcionarios.sql
 -Chaves: --
 -Único: Não.
 -Padrão: --
--Correção: A coluna não aparece no CREATE TABLE, mas é informada nos INSERTs. Deve ser adicionada antes dos INSERTs.
 
 -ativo: Indica se o funcionário está ativo.
 -Tipo: BOOLEAN
@@ -421,14 +385,6 @@ funcionarios.sql
 -Chaves: --
 -Único: Não.
 -Padrão: 1.
--Correção: A coluna não aparece no CREATE TABLE, mas é informada nos INSERTs. Deve ser adicionada antes dos INSERTs.
-
-Observações:
-- A alteração comentada deve utilizar a sintaxe:
-  ALTER TABLE funcionarios
-  ADD cargo VARCHAR(120) NOT NULL,
-  ADD ativo BOOLEAN DEFAULT 1;
-- A tabela possui especialidade_id e também existe funcionario_especialidade. Deve-se escolher entre manter uma única especialidade por funcionário ou utilizar a tabela associativa para permitir várias especialidades.
 
 ------------------------------------------------------------
 funcionario_especialidade.sql
@@ -440,7 +396,6 @@ funcionario_especialidade.sql
 -Chaves: FOREIGN KEY, referencia funcionarios(id).
 -Único: Não.
 -Padrão: NULL.
--Correção: Recomenda-se NOT NULL.
 
 -especialidade_id: Identificador da especialidade relacionada.
 -Tipo: INT
@@ -448,12 +403,6 @@ funcionario_especialidade.sql
 -Chaves: FOREIGN KEY, referencia especialidades(id).
 -Único: Não.
 -Padrão: NULL.
--Correção: Recomenda-se NOT NULL.
-
-Observações:
-- A tabela representa uma relação muitos-para-muitos entre funcionários e especialidades.
-- Recomenda-se PRIMARY KEY composta por (funcionario_id, especialidade_id), impedindo a repetição da mesma associação.
-- Se esta tabela for utilizada, especialidade_id deve ser removido de funcionarios para evitar duplicidade de modelagem.
 
 ------------------------------------------------------------
 ordens_servico.sql
@@ -493,7 +442,6 @@ ordens_servico.sql
 -Chaves: --
 -Único: Não.
 -Padrão: NULL.
--Correção: Recomenda-se NOT NULL, pois toda ordem deve possuir data de abertura.
 
 -data_fechamento: Data e horário de fechamento da ordem.
 -Tipo: DATETIME
@@ -501,11 +449,6 @@ ordens_servico.sql
 -Chaves: --
 -Único: Não.
 -Padrão: NULL.
-
-Observações:
-- status_ordem precisa ser criada antes de ordens_servico.
-- Os IDs de veículos e funcionários informados nos INSERTs precisam existir previamente.
-- funcionario_id identifica o responsável geral pela ordem; itens_servico_ordem também identifica quem executou cada serviço. É necessário definir a função de cada relação.
 
 ------------------------------------------------------------
 status_ordem.sql
@@ -524,7 +467,6 @@ status_ordem.sql
 -Chaves: --
 -Único: Não.
 -Padrão: --
--Correção: Recomenda-se UNIQUE para impedir estados duplicados.
 
 ------------------------------------------------------------
 diagnosticos.sql
@@ -550,7 +492,6 @@ diagnosticos.sql
 -Chaves: --
 -Único: Não.
 -Padrão: NULL.
--Correção: Recomenda-se NOT NULL se todo diagnóstico precisar de uma descrição.
 
 -data_diagnostico: Data em que o diagnóstico foi realizado.
 -Tipo: DATE
@@ -558,7 +499,6 @@ diagnosticos.sql
 -Chaves: --
 -Único: Não.
 -Padrão: NULL.
--Correção: Recomenda-se NOT NULL se a data for obrigatória.
 
 ------------------------------------------------------------
 historico_status.sql
@@ -587,14 +527,6 @@ historico_status.sql
 
 -data_hora: Data e horário em que o estado foi registrado.
 -Tipo: DATETIME
--Permite NULL: Sim.
--Chaves: --
--Único: Não.
--Padrão: NULL.
--Correção: Recomenda-se NOT NULL e DEFAULT CURRENT_TIMESTAMP para registrar automaticamente o momento da inserção.
-
--observacao: Observação sobre a mudança de estado.
--Tipo: TEXT
 -Permite NULL: Sim.
 -Chaves: --
 -Único: Não.
@@ -638,7 +570,6 @@ itens_servico_ordem.sql
 -Chaves: --
 -Único: Não.
 -Padrão: NULL.
--Observação: É necessário definir a unidade utilizada, por exemplo, horas em formato decimal.
 
 -valor_cobrado: Valor cobrado pelo serviço executado.
 -Tipo: DECIMAL(10,2)
@@ -646,7 +577,6 @@ itens_servico_ordem.sql
 -Chaves: --
 -Único: Não.
 -Padrão: NULL.
--Correção: Recomenda-se NOT NULL se todo serviço executado possuir valor cobrado.
 
 ------------------------------------------------------------
 servicos.sql
@@ -693,7 +623,6 @@ servicos.sql
 -Chaves: --
 -Único: Não.
 -Padrão: Calculado automaticamente pelo banco.
--Observação: A coluna é gerada e não deve ser informada manualmente nos INSERTs.
 
 -valor: Preço do serviço.
 -Tipo: DECIMAL(10,2)
@@ -701,11 +630,6 @@ servicos.sql
 -Chaves: --
 -Único: Não.
 -Padrão: --
-
-Observações:
-- Se hora_inicio representar um agendamento específico, e não um horário fixo do serviço, esses campos podem pertencer a uma tabela de agendamentos.
-- entrega representa o horário previsto de término, calculado a partir do início e da duração.
-
 ============================================================
 SEBASTIAN
 ============================================================
@@ -746,10 +670,6 @@ fornecedores.sql
 -Chaves: --
 -Único: Não.
 -Padrão: NULL.
-
-Observações:
-- A definição e os INSERTs desta tabela foram enviados duas vezes. Deve-se manter somente uma execução dos INSERTs, pois cnpj possui UNIQUE e os mesmos CNPJs não podem ser inseridos novamente.
-
 ------------------------------------------------------------
 compras_pecas.sql
 ------------------------------------------------------------
@@ -781,11 +701,6 @@ compras_pecas.sql
 -Chaves: --
 -Único: Não.
 -Padrão: 0.
-
-Observações:
-- Há um ponto e vírgula após o quinto registro do INSERT, encerrando o comando antes dos registros seguintes. Deve ser utilizada uma vírgula nesse ponto e deixar o ponto e vírgula somente após o último registro.
-- A tabela não informa quais peças foram compradas nem suas quantidades. Recomenda-se criar itens_compra com id_compra, id_peca, quantidade e valor_unitario.
-
 ------------------------------------------------------------
 estoque_pecas.sql
 ------------------------------------------------------------
@@ -817,13 +732,6 @@ estoque_pecas.sql
 -Chaves: --
 -Único: Não.
 -Padrão: 0.
-
-Observações:
-- UNIQUE em id_peca garante um único registro de estoque para cada peça.
-- Recomenda-se impedir quantidades negativas.
-- Os INSERTs utilizam IDs de peças de 1 a 25, mas a definição de pecas enviada contém somente sete registros. Se não houver outros registros cadastrados, as referências restantes não existirão.
-- pecas também possui uma coluna quantidade. Deve-se definir qual tabela será a fonte oficial do saldo.
-
 ------------------------------------------------------------
 movimentacoes_pecas.sql
 ------------------------------------------------------------
@@ -855,7 +763,6 @@ movimentacoes_pecas.sql
 -Chaves: --
 -Único: Não.
 -Padrão: --
--Correção: Se os únicos tipos forem ENTRADA e SAIDA, recomenda-se ENUM('ENTRADA', 'SAIDA') para restringir os valores.
 
 -quantidade: Quantidade de peças movimentadas.
 -Tipo: INT
@@ -863,7 +770,6 @@ movimentacoes_pecas.sql
 -Chaves: --
 -Único: Não.
 -Padrão: --
--Correção: Recomenda-se validar para que seja maior que zero.
 
 -data_hora: Data e horário da movimentação.
 -Tipo: DATETIME
@@ -878,34 +784,3 @@ movimentacoes_pecas.sql
 -Chaves: --
 -Único: Não.
 -Padrão: NULL.
--Correção: Para relacionar uma entrada diretamente a uma compra, recomenda-se adicionar id_compra como FOREIGN KEY para compras_pecas(id_compra), em vez de armazenar somente um texto como 'Compra 1'.
-
-============================================================
-OBSERVAÇÕES GERAIS
-============================================================
-
-1. Ordem de criação das tabelas:
-As tabelas referenciadas por FOREIGN KEY precisam existir antes das tabelas que as 
-referenciam. Exemplos: clientes depende de contatos_cliente; ordens_servico depende 
-de status_ordem; compras_pecas depende de fornecedores.
-
-2. Integridade dos INSERTs:
-Todo valor inserido em uma coluna FOREIGN KEY precisa existir na tabela referenciada.
-Os IDs devem ser conferidos antes da execução.
-
-3. Chaves estrangeiras:
-Uma FOREIGN KEY não torna automaticamente a coluna UNIQUE. Se vários registros puderem 
-apontar para o mesmo registro relacionado, a coluna não deve receber UNIQUE.
-
-4. Campos monetários:
-DECIMAL(10,2) é apropriado para valores financeiros. Evite FLOAT ou DOUBLE para 
-representar dinheiro.
-
-5. NULL:
-Quando uma coluna não possui NOT NULL, ela permite NULL. DEFAULT NULL é o comportamento
-implícito em muitos casos, mas não precisa ser escrito no CREATE TABLE.
-
-6. Escopo:
-Este dicionário descreve os comandos SQL enviados na conversa. Não foram recebidas
-definições completas de todas as pastas inicialmente mencionadas; portanto, somente
-as tabelas presentes nos textos enviados foram documentadas.
