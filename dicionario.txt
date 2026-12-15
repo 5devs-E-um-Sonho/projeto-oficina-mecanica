@@ -1,0 +1,786 @@
+DICIONÁRIO DE DADOS — OFICINA MECÂNICA
+============================================================
+DANIEL
+============================================================
+clientes.sql
+------------------------------------------------------------
+
+-id: Identificador único do cliente.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-nome_cliente: Nome do cliente.
+-Tipo: VARCHAR(50)
+-Permite NULL: Não.
+-Chaves: --
+-Único: Não.
+-Padrão: --
+
+-veiculo_id: Identificador do veículo relacionado ao cliente.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia veiculos(id).
+-Único: Não.
+-Padrão: --
+
+-contato_id: Identificador do contato do cliente.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia contatos_cliente(id).
+-Único: Não.
+-Padrão: --
+------------------------------------------------------------
+contatos_cliente.sql
+------------------------------------------------------------
+
+-id: Identificador único do contato.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-contato_cliente: Endereço de e-mail do cliente.
+-Tipo: VARCHAR(100)
+-Permite NULL: Não.
+-Chaves: --
+-Único: Sim, UNIQUE.
+-Padrão: --
+
+-telefone_cliente: Telefone do cliente.
+-Tipo: VARCHAR(100)
+-Permite NULL: Não.
+-Chaves: --
+-Único: Sim, UNIQUE.
+-Padrão: --
+
+------------------------------------------------------------
+modelos.sql
+------------------------------------------------------------
+
+-id: Identificador único do modelo cadastrado.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-fabricante: Nome da fabricante do veículo.
+-Tipo: VARCHAR(50)
+-Permite NULL: Não.
+-Chaves: --
+-Único: Não.
+-Padrão: --
+
+-modelo: Nome do modelo do veículo.
+-Tipo: VARCHAR(50)
+-Permite NULL: Não.
+-Chaves: --
+-Único: Sim, UNIQUE.
+-Padrão: --
+------------------------------------------------------------
+veiculos.sql
+------------------------------------------------------------
+
+-id: Identificador único do veículo.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-modelo_carro_cliente: Modelo do veículo do cliente.
+-Tipo: VARCHAR(100)
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia modelos(modelo).
+-Único: Não.
+-Padrão: --
+
+-ano: Ano de fabricação do veículo.
+-Tipo: YEAR
+-Permite NULL: Não.
+-Chaves: --
+-Único: Não.
+-Padrão: --
+
+-cor: Cor do veículo.
+-Tipo: VARCHAR(30)
+-Permite NULL: Sim.
+-Chaves: --
+-Único: Não.
+-Padrão: NULL.
+
+-placa: Placa de identificação do veículo.
+-Tipo: VARCHAR(8)
+-Permite NULL: Não.
+-Chaves: --
+-Único: Sim, UNIQUE.
+-Padrão: --
+============================================================
+EDUARDO
+============================================================
+orcamentos.sql
+------------------------------------------------------------
+
+-id: Identificador único do orçamento.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-id_cliente: Identificador do cliente relacionado ao orçamento.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia clientes(id).
+-Único: Não.
+-Padrão: --
+
+-id_veiculos: Identificador do veículo relacionado ao orçamento.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia veiculos(id).
+-Único: Não.
+-Padrão: --
+
+-id_pecas_utilizadas: Identificador do registro de peça utilizada no orçamento.
+-Tipo: INT
+-Permite NULL: Sim.
+-Chaves: FOREIGN KEY, referencia pecas_utilizadas(id).
+-Único: Não.
+-Padrão: NULL.
+
+-a_pagar: Valor total a pagar pelo orçamento.
+-Tipo: DECIMAL(10,2)
+-Permite NULL: Não.
+-Chaves: --
+-Único: Não.
+-Padrão: --
+
+------------------------------------------------------------
+aprovacoes.sql
+------------------------------------------------------------
+
+-id: Identificador único da aprovação.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-id_orcamento: Identificador do orçamento avaliado.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia orcamentos(id).
+-Único: Não.
+-Padrão: --
+
+-status: Situação da aprovação do orçamento.
+-Tipo: ENUM('Aprovado', 'Reprovado', 'Em Andamento')
+-Permite NULL: Sim.
+-Chaves: --
+-Único: Não.
+-Padrão: NULL.
+
+------------------------------------------------------------
+garantias.sql
+------------------------------------------------------------
+
+-id: Identificador único da garantia.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-id_pecas: Identificador da peça utilizada relacionada à garantia.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia pecas_utilizadas(id).
+-Único: Não.
+-Padrão: --
+
+-tempo_garantia: Faixa de duração da garantia.
+-Tipo: ENUM('3 a 6 meses', '6 meses a 1 ano', '2 a 5 anos')
+-Permite NULL: Não.
+-Chaves: --
+-Único: Não.
+-Padrão: --
+
+------------------------------------------------------------
+pagamentos.sql
+------------------------------------------------------------
+
+-id: Identificador único do pagamento.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-id_cliente: Identificador do cliente relacionado ao pagamento.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia clientes(id).
+-Único: Não.
+-Padrão: --
+
+-valor: Valor monetário do pagamento.
+-Tipo: DECIMAL(10,2)
+-Permite NULL: Não.
+-Chaves: --
+-Único: Não.
+-Padrão: --
+
+-pagamento: Situação do pagamento.
+-Tipo: ENUM('Pago', 'Aguardando', 'Cancelado')
+-Permite NULL: Sim.
+-Chaves: --
+-Único: Não.
+-Padrão: NULL.
+
+------------------------------------------------------------
+pecas.sql
+------------------------------------------------------------
+
+-id: Identificador único da peça.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-nome: Nome da peça.
+-Tipo: VARCHAR(100)
+-Permite NULL: Sim.
+-Chaves: --
+-Único: Não.
+-Padrão: NULL.
+
+-preco_custo: Preço de custo da peça.
+-Tipo: DECIMAL(10,2)
+-Permite NULL: Sim.
+-Chaves: --
+-Único: Não.
+-Padrão: NULL.
+
+-quantidade: Quantidade registrada da peça.
+-Tipo: INT
+-Permite NULL: Sim.
+-Chaves: --
+-Único: Não.
+-Padrão: NULL.
+
+-descricao: Descrição da peça.
+-Tipo: TEXT
+-Permite NULL: Sim.
+-Chaves: --
+-Único: Não.
+-Padrão: NULL.
+
+------------------------------------------------------------
+pecas_utilizadas.sql
+------------------------------------------------------------
+
+-id: Identificador único do registro de utilização da peça.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-id_nome_pecas: Identificador da peça cadastrada.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia pecas(id).
+-Único: Não.
+-Padrão: --
+
+-valor: Valor monetário associado à peça utilizada.
+-Tipo: DECIMAL(10,2)
+-Permite NULL: Não.
+-Chaves: --
+-Único: Não.
+-Padrão: --
+
+-quantidade: Quantidade de peças utilizadas.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: --
+-Único: Não.
+-Padrão: --
+
+-especificacao: Descrição ou condição da peça utilizada.
+-Tipo: TEXT
+-Permite NULL: Não.
+-Chaves: --
+-Único: Não.
+-Padrão: --
+
+============================================================
+JOSE
+============================================================
+especialidades.sql
+------------------------------------------------------------
+
+-id: Identificador único da especialidade.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-especialidade: Nome da especialidade profissional.
+-Tipo: VARCHAR(110)
+-Permite NULL: Não.
+-Chaves: --
+-Único: Não.
+-Padrão: --
+
+-descricao: Descrição das atividades e conhecimentos da especialidade.
+-Tipo: TEXT
+-Permite NULL: Sim.
+-Chaves: --
+-Único: Não.
+-Padrão: NULL.
+
+------------------------------------------------------------
+funcionarios.sql
+------------------------------------------------------------
+
+-id: Identificador único do funcionário.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-funcionario_nome: Nome do funcionário.
+-Tipo: VARCHAR(167)
+-Permite NULL: Não.
+-Chaves: --
+-Único: Não.
+-Padrão: --
+
+-especialidade_id: Identificador da especialidade do funcionário.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia especialidades(id).
+-Único: Não.
+-Padrão: --
+
+-cargo: Cargo ocupado pelo funcionário.
+-Tipo: VARCHAR(120), conforme o ALTER TABLE comentado.
+-Permite NULL: Não, conforme o ALTER TABLE comentado.
+-Chaves: --
+-Único: Não.
+-Padrão: --
+
+-ativo: Indica se o funcionário está ativo.
+-Tipo: BOOLEAN
+-Permite NULL: Sim, conforme DEFAULT 1 sem NOT NULL.
+-Chaves: --
+-Único: Não.
+-Padrão: 1.
+
+------------------------------------------------------------
+funcionario_especialidade.sql
+------------------------------------------------------------
+
+-funcionario_id: Identificador do funcionário relacionado.
+-Tipo: INT
+-Permite NULL: Sim.
+-Chaves: FOREIGN KEY, referencia funcionarios(id).
+-Único: Não.
+-Padrão: NULL.
+
+-especialidade_id: Identificador da especialidade relacionada.
+-Tipo: INT
+-Permite NULL: Sim.
+-Chaves: FOREIGN KEY, referencia especialidades(id).
+-Único: Não.
+-Padrão: NULL.
+
+------------------------------------------------------------
+ordens_servico.sql
+------------------------------------------------------------
+
+-id: Identificador único da ordem de serviço.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-veiculo_id: Identificador do veículo atendido.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia veiculos(id).
+-Único: Não.
+-Padrão: --
+
+-status_id: Identificador do estado atual da ordem de serviço.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia status_ordem(id).
+-Único: Não.
+-Padrão: --
+
+-funcionario_id: Identificador do funcionário responsável pela ordem.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia funcionarios(id).
+-Único: Não.
+-Padrão: --
+
+-data_abertura: Data e horário de abertura da ordem.
+-Tipo: DATETIME
+-Permite NULL: Sim.
+-Chaves: --
+-Único: Não.
+-Padrão: NULL.
+
+-data_fechamento: Data e horário de fechamento da ordem.
+-Tipo: DATETIME
+-Permite NULL: Sim.
+-Chaves: --
+-Único: Não.
+-Padrão: NULL.
+
+------------------------------------------------------------
+status_ordem.sql
+------------------------------------------------------------
+
+-id: Identificador único do estado da ordem.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-estado: Nome do estado da ordem de serviço.
+-Tipo: VARCHAR(50)
+-Permite NULL: Não.
+-Chaves: --
+-Único: Não.
+-Padrão: --
+
+------------------------------------------------------------
+diagnosticos.sql
+------------------------------------------------------------
+
+-id: Identificador único do diagnóstico.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-id_ordem: Identificador da ordem de serviço relacionada.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia ordens_servico(id).
+-Único: Não.
+-Padrão: --
+
+-descricao: Descrição do diagnóstico realizado.
+-Tipo: TEXT
+-Permite NULL: Sim.
+-Chaves: --
+-Único: Não.
+-Padrão: NULL.
+
+-data_diagnostico: Data em que o diagnóstico foi realizado.
+-Tipo: DATE
+-Permite NULL: Sim.
+-Chaves: --
+-Único: Não.
+-Padrão: NULL.
+
+------------------------------------------------------------
+historico_status.sql
+------------------------------------------------------------
+
+-id: Identificador único do registro do histórico.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-id_ordem: Identificador da ordem de serviço.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia ordens_servico(id).
+-Único: Não.
+-Padrão: --
+
+-id_status: Identificador do estado registrado.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia status_ordem(id).
+-Único: Não.
+-Padrão: --
+
+-data_hora: Data e horário em que o estado foi registrado.
+-Tipo: DATETIME
+-Permite NULL: Sim.
+-Chaves: --
+-Único: Não.
+-Padrão: NULL.
+
+------------------------------------------------------------
+itens_servico_ordem.sql
+------------------------------------------------------------
+
+-id: Identificador único do item de serviço da ordem.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-id_ordem: Identificador da ordem de serviço.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia ordens_servico(id).
+-Único: Não.
+-Padrão: --
+
+-id_servico: Identificador do serviço executado.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia servicos(id).
+-Único: Não.
+-Padrão: --
+
+-id_funcionario: Identificador do funcionário que executou o serviço.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia funcionarios(id).
+-Único: Não.
+-Padrão: --
+
+-tempo: Tempo utilizado na execução do serviço.
+-Tipo: DECIMAL(6,2)
+-Permite NULL: Sim.
+-Chaves: --
+-Único: Não.
+-Padrão: NULL.
+
+-valor_cobrado: Valor cobrado pelo serviço executado.
+-Tipo: DECIMAL(10,2)
+-Permite NULL: Sim.
+-Chaves: --
+-Único: Não.
+-Padrão: NULL.
+
+------------------------------------------------------------
+servicos.sql
+------------------------------------------------------------
+
+-id: Identificador único do serviço.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-nome_servico: Nome do serviço oferecido.
+-Tipo: VARCHAR(100)
+-Permite NULL: Não.
+-Chaves: --
+-Único: Sim, UNIQUE.
+-Padrão: --
+
+-descricao: Descrição do serviço.
+-Tipo: TEXT
+-Permite NULL: Sim.
+-Chaves: --
+-Único: Não.
+-Padrão: NULL.
+
+-hora_inicio: Horário previsto de início do serviço.
+-Tipo: TIME
+-Permite NULL: Não.
+-Chaves: --
+-Único: Não.
+-Padrão: --
+
+-tempo_estimado: Duração estimada do serviço.
+-Tipo: TIME
+-Permite NULL: Não.
+-Chaves: --
+-Único: Não.
+-Padrão: --
+
+-entrega: Horário calculado de término do serviço.
+-Tipo: TIME GENERATED ALWAYS AS (ADDTIME(hora_inicio, tempo_estimado)) STORED
+-Permite NULL: Depende do resultado da expressão.
+-Chaves: --
+-Único: Não.
+-Padrão: Calculado automaticamente pelo banco.
+
+-valor: Preço do serviço.
+-Tipo: DECIMAL(10,2)
+-Permite NULL: Não.
+-Chaves: --
+-Único: Não.
+-Padrão: --
+============================================================
+SEBASTIAN
+============================================================
+fornecedores.sql
+------------------------------------------------------------
+
+-id_fornecedor: Identificador único do fornecedor.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-nome: Nome do fornecedor.
+-Tipo: VARCHAR(100)
+-Permite NULL: Não.
+-Chaves: --
+-Único: Não.
+-Padrão: --
+
+-cnpj: Cadastro Nacional da Pessoa Jurídica do fornecedor.
+-Tipo: VARCHAR(18)
+-Permite NULL: Não.
+-Chaves: --
+-Único: Sim, UNIQUE.
+-Padrão: --
+
+-telefone: Telefone do fornecedor.
+-Tipo: VARCHAR(20)
+-Permite NULL: Sim.
+-Chaves: --
+-Único: Não.
+-Padrão: NULL.
+
+-email: E-mail do fornecedor.
+-Tipo: VARCHAR(100)
+-Permite NULL: Sim.
+-Chaves: --
+-Único: Não.
+-Padrão: NULL.
+------------------------------------------------------------
+compras_pecas.sql
+------------------------------------------------------------
+
+-id_compra: Identificador único da compra.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-id_fornecedor: Identificador do fornecedor responsável pela venda.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia fornecedores(id_fornecedor).
+-Único: Não.
+-Padrão: --
+
+-data_compra: Data em que a compra foi realizada.
+-Tipo: DATE
+-Permite NULL: Não.
+-Chaves: --
+-Único: Não.
+-Padrão: --
+
+-valor_total: Valor total da compra.
+-Tipo: DECIMAL(10,2)
+-Permite NULL: Não.
+-Chaves: --
+-Único: Não.
+-Padrão: 0.
+------------------------------------------------------------
+estoque_pecas.sql
+------------------------------------------------------------
+
+-id_estoque: Identificador único do registro de estoque.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-id_peca: Identificador da peça armazenada.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia pecas(id).
+-Único: Sim, UNIQUE.
+-Padrão: --
+
+-quantidade_atual: Quantidade disponível da peça.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: --
+-Único: Não.
+-Padrão: 0.
+
+-estoque_minimo: Quantidade mínima desejada para a peça.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: --
+-Único: Não.
+-Padrão: 0.
+------------------------------------------------------------
+movimentacoes_pecas.sql
+------------------------------------------------------------
+
+-id_movimentacao: Identificador único da movimentação.
+-Tipo: INT AUTO_INCREMENT
+-Permite NULL: Não.
+-Chaves: PRIMARY KEY.
+-Único: Sim.
+-Padrão: AUTO_INCREMENT.
+
+-id_peca: Identificador da peça movimentada.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: FOREIGN KEY, referencia pecas(id).
+-Único: Não.
+-Padrão: --
+
+-id_uso: Identificador do registro de peça utilizada relacionado à movimentação.
+-Tipo: INT
+-Permite NULL: Sim.
+-Chaves: FOREIGN KEY, referencia pecas_utilizadas(id).
+-Único: Sim, UNIQUE.
+-Padrão: NULL.
+
+-tipo: Tipo da movimentação realizada.
+-Tipo: VARCHAR(20)
+-Permite NULL: Não.
+-Chaves: --
+-Único: Não.
+-Padrão: --
+
+-quantidade: Quantidade de peças movimentadas.
+-Tipo: INT
+-Permite NULL: Não.
+-Chaves: --
+-Único: Não.
+-Padrão: --
+
+-data_hora: Data e horário da movimentação.
+-Tipo: DATETIME
+-Permite NULL: Não.
+-Chaves: --
+-Único: Não.
+-Padrão: CURRENT_TIMESTAMP.
+
+-origem: Origem da movimentação, como a compra que gerou a entrada.
+-Tipo: VARCHAR(100)
+-Permite NULL: Sim.
+-Chaves: --
+-Único: Não.
+-Padrão: NULL.
