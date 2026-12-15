@@ -3,7 +3,7 @@ CREATE TABLE orcamentos (
     id_cliente INT NOT NULL,
     id_veiculos INT NOT NULL,
     id_servicos INT NOT NULL,
-    id_pecas_utilizadas INT,
+    id_pecas_utilizadas INT NOT NULL,
     a_pagar DECIMAL(10,2) NOT NULL,
     FOREIGN KEY (id_cliente) REFERENCES clientes(id),
     FOREIGN KEY (id_veiculos) REFERENCES veiculos(id),
