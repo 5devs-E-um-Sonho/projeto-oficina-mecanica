@@ -1,9 +1,11 @@
 --DANIEL
 CREATE TABLE IF NOT EXISTS contatos_cliente (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    contato_cliente VARCHAR(100)UNIQUE NOT NULL,
-    telefone_cliente VARCHAR(100)UNIQUE NOT NULL
-); 
+    contato_cliente VARCHAR(100) UNIQUE NOT NULL,
+    telefone_cliente VARCHAR(20),
+    cliente_id INT NOT NULL,
+    FOREIGN KEY (cliente_id) REFERENCES clientes(id)
+);
 
 INSERT INTO contatos_cliente (contato_cliente, telefone_cliente)
 VALUES
