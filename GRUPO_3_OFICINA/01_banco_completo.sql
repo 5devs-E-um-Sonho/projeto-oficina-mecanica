@@ -1,8 +1,5 @@
--- =================================================================
--- 1. CREACIÓN DE TABLAS (24 TABLAS ORDENADAS POR DEPENDENCIA)
--- =================================================================
-
--- NIVEL 1: Tablas independientes (sin llaves foráneas)
+--criaçao
+-----------------------NIVEL1
 CREATE TABLE IF NOT EXISTS pecas (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100),
@@ -55,7 +52,7 @@ CREATE TABLE IF NOT EXISTS clientes (
     FOREIGN KEY (contato_id) REFERENCES contatos_cliente(id)
 );
 
--- NIVEL 2: Dependen solo del Nivel 1
+----------------------NIVEL2
 CREATE TABLE IF NOT EXISTS estoque_pecas (
     id_estoque INT AUTO_INCREMENT PRIMARY KEY,
     id_peca INT NOT NULL UNIQUE,
@@ -117,7 +114,7 @@ CREATE TABLE IF NOT EXISTS pagamentos (
     FOREIGN KEY (id_cliente) REFERENCES clientes(id)
 );
 
--- NIVEL 3: Dependen de Nivel 1 y Nivel 2
+---------------NIVEL3
 CREATE TABLE IF NOT EXISTS funcionario_especialidade (
     funcionario_id INT,
     especialidade_id INT,
@@ -168,7 +165,7 @@ CREATE TABLE IF NOT EXISTS orcamentos (
     FOREIGN KEY (id_pecas_utilizadas) REFERENCES pecas_utilizadas(id)
 );
 
--- NIVEL 4: Dependen del Nivel 3
+---------------------NIVEL4
 CREATE TABLE IF NOT EXISTS aprovacoes (
     id INT AUTO_INCREMENT PRIMARY KEY,
     id_orcamento INT NOT NULL,
@@ -190,7 +187,7 @@ CREATE TABLE IF NOT EXISTS ordens_servico (
     FOREIGN KEY (orcamento_id) REFERENCES orcamentos(id)
 );
 
--- NIVEL 5: Dependen de ordens_servico (Nivel 4)
+------------------NIVEL5
 CREATE TABLE IF NOT EXISTS diagnosticos (
     id INT AUTO_INCREMENT PRIMARY KEY,
     id_ordem INT NOT NULL,
@@ -221,12 +218,11 @@ CREATE TABLE IF NOT EXISTS itens_servico_ordem (
     FOREIGN KEY (id_funcionario) REFERENCES funcionarios(id)
 );
 
-
--- =================================================================
--- 2. INSERCIÓN DE DATOS (24 BLOQUES ORDENADOS POR DEPENDENCIA)
--- =================================================================
-
--- NIVEL 1
+-------------------------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------------------------
+--insertar
+-------------------NIVEL1
 INSERT INTO pecas (nome, preco_custo, quantidade, descricao) VALUES
 ('Pneus', 299.90, 20, 'novo'),
 ('Virabrequim', 420.70, 7, 'novo'),
@@ -357,7 +353,7 @@ INSERT INTO clientes (nome_cliente) VALUES
 ('Heptano'), ('Octano'), ('DomPedroII'), ('2,3-dimetil-hexano-1,6-diol'),
 ('Ypsilon'), ('Dablio');
 
--- NIVEL 2
+-----------------NIVEL2
 INSERT INTO estoque_pecas (id_peca, quantidade_atual, estoque_minimo) VALUES
 (1, 20, 8), (2, 7, 2), (3, 12, 4), (4, 5, 2), (6, 3, 1),
 (7, 2, 2), (8, 15, 5), (9, 10, 4), (10, 8, 3), (11, 20, 8),
@@ -486,7 +482,7 @@ INSERT INTO pagamentos (id_cliente, valor, pagamento) VALUES
 (6, 350.00, 'Aguardando'), (5, 100.50, 'Cancelado'), (4, 35.00, 'Cancelado'),
 (3, 420.90, 'Pago'), (2, 580.00, 'Aguardando'), (1, 350.00, 'Pago');
 
--- NIVEL 3
+----------------------NIVEL3
 INSERT INTO funcionario_especialidade (funcionario_id, especialidade_id) VALUES
 (1, 1), (2, 2), (3, 3), (4, 4), (5, 5),
 (6, 6), (7, 7), (8, 8), (9, 9), (10, 1),
@@ -547,7 +543,7 @@ INSERT INTO orcamentos (id_cliente, id_veiculos, id_servicos, id_pecas_utilizada
 (6, 16, 10, 16, 350.00), (5, 17, 6, 17, 100.50), (4, 18, 13, 18, 35.00),
 (3, 19, 16, 19, 420.90), (2, 20, 16, 20, 580.00), (1, 7, 15, 6, 350.00);
 
--- NIVEL 4
+-----------------------NIVEL4
 INSERT INTO aprovacoes (id_orcamento, status) VALUES
 (1, 'Aprovado'), (2, 'Aprovado'), (3, 'Reprovado'), (4, 'Em Andamento'),
 (5, 'Reprovado'), (6, 'Em Andamento'), (7, 'Aprovado'), (8, 'Aprovado'),
@@ -578,7 +574,7 @@ INSERT INTO ordens_servico (veiculo_id, status_id, orcamento_id, funcionario_id,
 (20, 3, 20, 5, '2026-12-12 15:53:05', '2026-12-12 18:53:05'),
 (7, 3, 21, 8, '2026-12-13 18:01:30', '2026-12-14 08:01:30');
 
--- NIVEL 5
+-------------NIVEL5
 INSERT INTO diagnosticos (id_ordem, descricao, data_diagnostico) VALUES
 (1, 'Motor apresentando falhas durante a aceleracao.', '2026-12-01'),
 (1, 'Necessidade de troca de oleo do motor.', '2026-12-01'),
@@ -629,3 +625,9 @@ INSERT INTO itens_servico_ordem (id_ordem, id_servico, id_funcionario, tempo, va
 (7, 13, 2, 0.67, 100.00),
 (8, 14, 3, 0.33, 65.00),
 (9, 15, 4, 1.00, 140.00);
+
+-------------------------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------------------------
+--alteraçoes
+
+
