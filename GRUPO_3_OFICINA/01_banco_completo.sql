@@ -54,7 +54,7 @@ CREATE TABLE IF NOT EXISTS clientes (
 
 ----------------------NIVEL2
 CREATE TABLE IF NOT EXISTS estoque_pecas (
-    id_estoque INT AUTO_INCREMENT PRIMARY KEY,
+    id INT AUTO_INCREMENT PRIMARY KEY,
     id_peca INT NOT NULL UNIQUE,
     quantidade_atual INT NOT NULL DEFAULT 0,
     estoque_minimo INT NOT NULL DEFAULT 0,
@@ -99,7 +99,7 @@ CREATE TABLE IF NOT EXISTS veiculos (
 );
 
 CREATE TABLE IF NOT EXISTS compras_pecas (
-    id_compra INT AUTO_INCREMENT PRIMARY KEY,
+    id INT AUTO_INCREMENT PRIMARY KEY,
     id_fornecedor INT NOT NULL,
     data_compra DATE NOT NULL,
     valor_total DECIMAL(10,2) NOT NULL DEFAULT 0,
@@ -124,7 +124,7 @@ CREATE TABLE IF NOT EXISTS funcionario_especialidade (
 );
 
 CREATE TABLE IF NOT EXISTS movimentacoes_pecas (
-    id_movimentacao INT AUTO_INCREMENT PRIMARY KEY,
+    id INT AUTO_INCREMENT PRIMARY KEY,
     id_peca INT NOT NULL,
     id_uso INT NULL UNIQUE,
     tipo VARCHAR(20) NOT NULL,
@@ -136,12 +136,12 @@ CREATE TABLE IF NOT EXISTS movimentacoes_pecas (
 );
 
 CREATE TABLE IF NOT EXISTS itens_compra (
-    id_item_compra INT AUTO_INCREMENT PRIMARY KEY,
+    id INT AUTO_INCREMENT PRIMARY KEY,
     id_compra INT NOT NULL,
     id_peca INT NOT NULL,
     quantidade INT NOT NULL,
     valor_unitario DECIMAL(10,2) NOT NULL,
-    FOREIGN KEY (id_compra) REFERENCES compras_pecas(id_compra),
+    FOREIGN KEY (id_compra) REFERENCES compras_pecas(id),
     FOREIGN KEY (id_peca) REFERENCES pecas(id)
 );
 
@@ -156,8 +156,8 @@ CREATE TABLE IF NOT EXISTS orcamentos (
     id INT AUTO_INCREMENT PRIMARY KEY,
     id_cliente INT NOT NULL,
     id_veiculos INT NOT NULL,
-    id_servicos INT,
-    id_pecas_utilizadas INT,
+    id_servicos INT NOT NULL,
+    id_pecas_utilizadas INT NOT NULL,
     a_pagar DECIMAL(10,2) NOT NULL,
     FOREIGN KEY (id_cliente) REFERENCES clientes(id),
     FOREIGN KEY (id_veiculos) REFERENCES veiculos(id),
@@ -346,12 +346,29 @@ INSERT INTO fornecedores (nome, cnpj, telefone, email) VALUES
 ('Peças Importadas Lima', '99.000.111/0001-19', '(11) 3333-1019', 'lima@pecasimportadas.com'),
 ('Auto Center Atacado', '10.111.222/0001-20', '(15) 3333-1020', 'atacado@autocenter.com');
 
-INSERT INTO clientes (nome_cliente) VALUES     
-('Raquel'), ('Sofia'), ('Pedro'), ('Julia'), ('Josepe'),
-('João'), ('Eduardo'), ('Kauan'), ('HemisferioSul'), ('Lucas'),
-('Metano'), ('Propano'), ('Butano'), ('Pentano'), ('Hexano'),
-('Heptano'), ('Octano'), ('DomPedroII'), ('2,3-dimetil-hexano-1,6-diol'),
-('Ypsilon'), ('Dablio');
+INSERT INTO clientes (nome_cliente, veiculo_id, contato_id)
+VALUES     
+    ('Raquel', 1, 1),
+    ('Sofia', 2, 2),
+    ('Pedro', 3, 3),
+    ('Julia', 4, 4),
+    ('Josepe', 5, 5),
+    ('João', 6,  6),
+    ('Eduardo', 7, 7),
+    ('Kauan', 8, 8),
+    ('HemisferioSul', 9,  9),
+    ('Lucas', 10, 10),
+    ('Metano', 11, 11),
+    ('Propano', 12, 12),
+    ('Butano', 13, 13),
+    ('Pentano', 14, 14),
+    ('Hexano', 15, 15),
+    ('Heptano', 16, 16),
+    ('Octano', 17, 17),
+    ('DomPedroII', 18, 18),
+    ('2,3-dimetil-hexano-1,6-diol', 19, 19),
+    ("Ypsilon", 20, 20),
+    ("Dablio", 21, 21);
 
 -----------------NIVEL2
 INSERT INTO estoque_pecas (id_peca, quantidade_atual, estoque_minimo) VALUES
