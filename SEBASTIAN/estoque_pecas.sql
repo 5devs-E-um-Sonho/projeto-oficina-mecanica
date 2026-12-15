@@ -1,7 +1,7 @@
 -- Sebastian --
 
 CREATE TABLE IF NOT EXISTS estoque_pecas (
-    id_estoque INT AUTO_INCREMENT PRIMARY KEY,
+    id INT AUTO_INCREMENT PRIMARY KEY,
     id_peca INT NOT NULL UNIQUE,
     quantidade_atual INT NOT NULL DEFAULT 0,
     estoque_minimo INT NOT NULL DEFAULT 0,

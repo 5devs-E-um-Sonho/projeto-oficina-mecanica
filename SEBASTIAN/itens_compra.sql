@@ -1,12 +1,12 @@
 -- Sebastian --
 
 CREATE TABLE IF NOT EXISTS itens_compra (
-    id_item_compra INT AUTO_INCREMENT PRIMARY KEY,
+    id INT AUTO_INCREMENT PRIMARY KEY,
     id_compra INT NOT NULL,
     id_peca INT NOT NULL,
     quantidade INT NOT NULL,
     valor_unitario DECIMAL(10,2) NOT NULL,
-    FOREIGN KEY (id_compra) REFERENCES compras_pecas(id_compra),
+    FOREIGN KEY (id_compra) REFERENCES compras_pecas(id),
     FOREIGN KEY (id_peca) REFERENCES pecas(id)
 );
 
